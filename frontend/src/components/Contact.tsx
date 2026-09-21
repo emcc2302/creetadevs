@@ -107,10 +107,10 @@ export const Contact: React.FC = () => {
                 </div>
                 <div>
                   <a
-                    href="mailto:hello@creetadevs.com"
+                    href={`mailto:${import.meta.env.VITE_CONTACT_EMAIL || 'hello@creetadevs.com'}`}
                     className="text-sm sm:text-base font-bold text-[#0F172A] hover:text-[#8C2B32] transition-colors"
                   >
-                    hello@creetadevs.com
+                    {import.meta.env.VITE_CONTACT_EMAIL || 'hello@creetadevs.com'}
                   </a>
                   <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
                     We usually reply within 24 hours.

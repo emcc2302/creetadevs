@@ -131,7 +131,7 @@ export const Hero: React.FC = () => {
               className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[#0F172A] tracking-tight leading-[1.14] mb-3 sm:mb-5"
             >
               Ideas to Products,<br />
-              Built by <span className="text-[#8C2B32]">CreetaDevs</span>.
+              Built by <span className="text-[#8C2B32]">Creetadevs</span>.
             </h1>
 
             {/* Supporting Text */}
