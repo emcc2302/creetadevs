@@ -68,7 +68,7 @@ export const Contact: React.FC = () => {
     <section
       id="contact"
       ref={sectionRef}
-      className="py-12 sm:py-20 md:pt-24 md:pb-32 bg-[#FBFBFB] relative isolate overflow-hidden font-['Manrope']"
+      className="py-6 sm:py-12 md:pt-16 md:pb-24 bg-[#FBFBFB] relative isolate overflow-hidden font-['Manrope']"
     >
       {/* Organic Flowing Atmospheric Waves & Pearls in Contact */}
       <ContactAtmosphericWaves />

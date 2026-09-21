@@ -134,7 +134,7 @@ export const Services: React.FC = () => {
     <section
       id="services"
       ref={sectionRef}
-      className="py-12 sm:py-20 md:py-28 relative bg-[#FBFBFB] font-['Manrope'] overflow-hidden"
+      className="py-6 sm:py-12 md:py-16 relative bg-[#FBFBFB] font-['Manrope'] overflow-hidden"
     >
       {/* 3D Atmospheric Pearl in Services background */}
       <div className="absolute top-10 -right-6 sm:-right-8 -z-10 pointer-events-none">
