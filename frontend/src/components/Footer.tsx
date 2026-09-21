@@ -52,7 +52,7 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="bg-[#FAFBFD] border-t-2 border-slate-300 pt-10 pb-8 sm:pt-16 sm:pb-12 text-[#0F172A] font-['Manrope'] relative overflow-hidden">
+    <footer className="bg-[#FAFBFD] pt-8 pb-8 sm:pt-12 sm:pb-12 text-[#0F172A] font-['Manrope'] relative overflow-hidden">
       {/* Top subtle brand ambient glow */}
       <div className="absolute top-0 left-1/4 w-96 h-32 bg-[#8C2B32]/5 rounded-full blur-3xl pointer-events-none -z-10" />
 

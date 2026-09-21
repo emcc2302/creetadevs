@@ -3,6 +3,7 @@ import { Mail, MapPin, Sparkles } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ContactForm } from './ContactForm';
+import { ContactAtmosphericWaves } from './ContactAtmosphericWaves';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -67,12 +68,12 @@ export const Contact: React.FC = () => {
     <section
       id="contact"
       ref={sectionRef}
-      className="py-12 sm:py-20 md:py-28 bg-[#FBFBFB] relative overflow-hidden font-['Manrope']"
+      className="py-12 sm:py-20 md:pt-24 md:pb-32 bg-[#FBFBFB] relative isolate overflow-hidden font-['Manrope']"
     >
-      {/* Subtle ambient lighting */}
-      <div className="absolute bottom-10 left-1/4 w-80 h-80 bg-[#8C2B32]/5 rounded-full blur-3xl pointer-events-none -z-10" />
+      {/* Organic Flowing Atmospheric Waves & Pearls in Contact */}
+      <ContactAtmosphericWaves />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
           
           {/* Left Column: Contact Information */}
@@ -144,6 +145,55 @@ export const Contact: React.FC = () => {
           </div>
 
         </div>
+      </div>
+
+      {/* Visual 3D Wave Separator separating Contact from Footer */}
+      <div className="absolute -bottom-1 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none z-20">
+        <svg
+          viewBox="0 0 1440 120"
+          fill="none"
+          preserveAspectRatio="none"
+          className="w-full h-14 sm:h-20 md:h-24"
+        >
+          <defs>
+            <filter id="contactFooterWaveShadow" x="-5%" y="-20%" width="110%" height="150%">
+              <feDropShadow dx="0" dy="-6" stdDeviation="8" floodColor="#8C2B32" floodOpacity="0.08" />
+            </filter>
+            <linearGradient id="contactFooterWaveGrad" x1="0%" y1="0%" x2="100%" y2="50%">
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.9" />
+              <stop offset="35%" stopColor="#FFF0F3" stopOpacity="0.75" />
+              <stop offset="70%" stopColor="#FCE4EA" stopOpacity="0.6" />
+              <stop offset="100%" stopColor="#F8CBD5" stopOpacity="0.45" />
+            </linearGradient>
+          </defs>
+
+          {/* Under-layer pearlescent wave fold for organic depth */}
+          <path
+            d="M0,38 C300,5 640,75 980,28 C1180,-2 1340,50 1440,32 L1440,120 L0,120 Z"
+            fill="url(#contactFooterWaveGrad)"
+            filter="url(#contactFooterWaveShadow)"
+          />
+          {/* Wave Accent Highlight Line */}
+          <path
+            d="M0,38 C300,5 640,75 980,28 C1180,-2 1340,50 1440,32"
+            stroke="rgba(255, 255, 255, 0.95)"
+            strokeWidth="2.5"
+            fill="none"
+          />
+
+          {/* Main Solid Wave Fill matching Footer background color (#FAFBFD) */}
+          <path
+            d="M0,52 C340,18 680,88 1020,38 C1200,10 1360,60 1440,44 L1440,120 L0,120 Z"
+            fill="#FAFBFD"
+          />
+          {/* Subtle 3D Crest Shadow Line */}
+          <path
+            d="M0,52 C340,18 680,88 1020,38 C1200,10 1360,60 1440,44"
+            stroke="rgba(140,43,50,0.08)"
+            strokeWidth="2"
+            fill="none"
+          />
+        </svg>
       </div>
     </section>
   );

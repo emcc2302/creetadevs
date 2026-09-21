@@ -24,7 +24,29 @@
 }
 
 *, *::before, *::after, button, input, select, textarea {
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.font-cursive {
+  font-family: 'Caveat', cursive, sans-serif !important;
+}
+
+@keyframes pearlFloat {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(var(--float-dist, -12px)) rotate(3deg);
+  }
+}
+
+@keyframes subtlePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
 }
 
 html {
@@ -61,6 +83,27 @@ body {
 
 .card-shadow-hover {
   box-shadow: 0 16px 32px -4px rgba(140, 43, 50, 0.08), 0 8px 16px -2px rgba(15, 23, 42, 0.04);
+}
+
+/* Translucent Frosted Glass Card Effect matching reference */
+.glass-square-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.3) 100%);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 
+    0 12px 28px -4px rgba(140, 43, 50, 0.08), 
+    0 4px 12px -2px rgba(15, 23, 42, 0.05), 
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 2px 0 rgba(255, 255, 255, 0.25);
+}
+.glass-square-card:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.45) 100%);
+  border-color: rgba(255, 255, 255, 1);
+  box-shadow: 
+    0 18px 36px -4px rgba(140, 43, 50, 0.16), 
+    0 6px 16px -2px rgba(15, 23, 42, 0.08), 
+    inset 0 2px 3px 0 rgba(255, 255, 255, 1);
 }
 
 /* Custom subtle scrollbar */

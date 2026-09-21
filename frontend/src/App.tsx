@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { TrustedTechnologies } from './components/TrustedTechnologies';
 import { Services } from './components/Services';
 import { WhyCreetadevs } from './components/WhyCreetadevs';
 import { Projects } from './components/Projects';
@@ -40,9 +39,6 @@ export const App: React.FC = () => {
       <main>
         {/* Hero Section with Interactive Three.js 3D Visual */}
         <Hero />
-
-        {/* Horizontal Trusted Technologies Strip */}
-        <TrustedTechnologies />
 
         {/* 7 Services Grid with Hover Effects */}
         <Services />

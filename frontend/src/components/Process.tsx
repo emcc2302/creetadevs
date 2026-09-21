@@ -10,6 +10,7 @@ import {
   Sparkles, 
   RotateCcw 
 } from 'lucide-react';
+import { Pearl } from './Pearl';
 
 interface ProcessStep {
   num: string;
@@ -204,14 +205,15 @@ export const Process: React.FC = () => {
     return () => {
       if (animationTimerRef.current) clearTimeout(animationTimerRef.current);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
     <section
       id="process"
-      className="py-12 sm:py-16 md:py-24 relative bg-[#FDFBFB] overflow-hidden font-['Manrope']"
+      className="py-12 sm:py-16 md:py-24 relative isolate bg-[#FBFBFB] overflow-hidden font-['Manrope']"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-14">
@@ -245,6 +247,11 @@ export const Process: React.FC = () => {
             ref={confettiCanvasRef}
             className="absolute inset-0 w-full h-full pointer-events-none z-30"
           />
+
+          {/* 3D Atmospheric Pearl in background */}
+          <div className="absolute -top-10 -right-4 sm:-right-6 -z-10 pointer-events-none hidden md:block">
+            <Pearl size={72} floatDelay={0.4} floatDuration={5.2} floatDistance={12} />
+          </div>
 
           {/* Desktop Layout: Cards and Connecting Lines in the EXACT SAME Row Layout */}
           <div className="hidden lg:flex items-center justify-between w-full relative z-10">
@@ -459,6 +466,40 @@ export const Process: React.FC = () => {
 
         </div>
 
+      </div>
+
+      {/* Subtle Origin of Atmospheric Waves in Lower Process Section flowing towards Contact */}
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 right-0 h-48 overflow-hidden pointer-events-none z-0 select-none"
+      >
+        {/* Soft Ambient Rose/Ivory Flow */}
+        <div className="absolute -bottom-8 left-[15%] w-[480px] h-[200px] bg-[#E8AAB5]/18 rounded-full blur-3xl" />
+        <div className="absolute -bottom-12 right-[10%] w-[520px] h-[240px] bg-[#FFF2F4]/70 rounded-full blur-2xl" />
+
+        {/* Gentle organic wave curve initiating the flow into Contact */}
+        <svg
+          viewBox="0 0 1440 200"
+          fill="none"
+          preserveAspectRatio="none"
+          className="w-full h-full absolute inset-0 opacity-80"
+        >
+          <path
+            d="M0,80 C360,140 720,40 1080,110 C1260,145 1380,120 1440,90 L1440,200 L0,200 Z"
+            fill="url(#processWaveGrad)"
+          />
+          <defs>
+            <linearGradient id="processWaveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.8" />
+              <stop offset="40%" stopColor="#FFF4F6" stopOpacity="0.65" />
+              <stop offset="75%" stopColor="#FDE3E8" stopOpacity="0.5" />
+              <stop offset="100%" stopColor="#F9CAD4" stopOpacity="0.35" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        {/* Soft edge fade into Contact section */}
+        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-b from-transparent to-[#FBFBFB]" />
       </div>
     </section>
   );

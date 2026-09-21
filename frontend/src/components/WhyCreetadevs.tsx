@@ -195,16 +195,6 @@ export const WhyCreetadevs: React.FC = () => {
                 </div>
                 <span className="text-[9px] sm:text-[10px] font-bold text-[#0F172A]">Product Mindset</span>
               </div>
-
-              {/* Floating 3D Spheres */}
-              <div
-                ref={floatSphere1Ref}
-                className="absolute -top-3 left-2 sm:-top-4 sm:left-4 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-tr from-[#8C2B32] to-[#B33E47] shadow-md -z-10"
-              />
-              <div
-                ref={floatSphere2Ref}
-                className="absolute bottom-8 -left-3 sm:bottom-10 sm:-left-6 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-gradient-to-tr from-[#F2D6DC] to-white shadow-md -z-10"
-              />
             </div>
           </div>
 
