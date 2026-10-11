@@ -198,7 +198,7 @@ export const ContactForm: React.FC = () => {
     } catch {
       setStatusMessage({
         type: 'error',
-        text: 'Network error connecting to the server. Please email us directly at hello@creetadevs.com.',
+        text: `Network error connecting to the server. Please email us directly at ${import.meta.env.VITE_CONTACT_EMAIL || 'hello@creetadevs.com'}.`,
       });
     } finally {
       setLoading(false);

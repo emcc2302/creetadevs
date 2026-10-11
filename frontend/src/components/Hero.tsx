@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Play, X } from 'lucide-react';
 import gsap from 'gsap';
 import { HeroScene } from './HeroScene';
+import { Pearl } from './Pearl';
+import { HeroAtmosphericWaves } from './HeroAtmosphericWaves';
 
 export const Hero: React.FC = () => {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -65,13 +67,52 @@ export const Hero: React.FC = () => {
     <section
       id="hero"
       ref={heroRef}
-      className="relative min-h-[85vh] sm:min-h-[90vh] pt-24 pb-10 sm:pt-32 sm:pb-16 md:pt-36 md:pb-24 flex items-center overflow-hidden"
+      className="relative isolate bg-[#FBFBFB] pt-24 pb-14 sm:pt-32 sm:pb-20 md:pt-36 md:pb-28 flex items-center overflow-hidden"
     >
-      {/* Subtle background ambient warm glow */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#8C2B32]/5 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute top-1/3 left-10 w-72 h-72 bg-[#FDF2F4] rounded-full blur-3xl pointer-events-none -z-10" />
+      {/* 3D Silk Drapery Texture matching reference */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden select-none">
+        <img
+          src="/silk-waves-hero.jpg"
+          alt=""
+          className="absolute -right-[15%] -top-[10%] w-[130%] sm:w-[95%] lg:w-[78%] h-[120%] object-cover object-center opacity-55 mix-blend-multiply filter contrast-[1.04] brightness-[1.03]"
+        />
+        {/* Soft edge blending gradients */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#FBFBFB] via-[#FBFBFB]/75 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FBFBFB]/30 via-transparent to-[#FBFBFB]" />
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#8C2B32]/8 rounded-full blur-3xl" />
+        <div className="absolute top-1/3 left-10 w-72 h-72 bg-[#FDF2F4]/90 rounded-full blur-3xl" />
+      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      {/* Upper Subtle Ambient Background Glow */}
+      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#8C2B32]/8 rounded-full blur-3xl pointer-events-none z-0" />
+      <div className="absolute top-1/3 left-10 w-72 h-72 bg-[#FDF2F4]/90 rounded-full blur-3xl pointer-events-none z-0" />
+
+      {/* Atmospheric Pearls in Upper Hero */}
+      <div className="absolute top-[20%] left-[3%] sm:left-[6%] z-0 pointer-events-none hidden sm:block">
+        <Pearl
+          size={42}
+          opacity={0.92}
+          floatDelay={1.1}
+          floatDuration={4.4}
+          floatDistance={9}
+        />
+      </div>
+
+      <div className="absolute top-[14%] -right-6 sm:-right-8 z-0 pointer-events-none">
+        <Pearl
+          size={58}
+          blurAmount={5}
+          opacity={0.7}
+          floatDelay={1.5}
+          floatDuration={4.8}
+          floatDistance={11}
+        />
+      </div>
+
+      {/* Atmospheric Organic Background Waves occupying bottom 15–25% of Hero */}
+      <HeroAtmosphericWaves />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
           
           {/* Left Column: Messaging & CTAs */}
@@ -90,7 +131,7 @@ export const Hero: React.FC = () => {
               className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[#0F172A] tracking-tight leading-[1.14] mb-3 sm:mb-5"
             >
               Ideas to Products,<br />
-              Built by <span className="text-[#8C2B32]">CreetaDevs</span>.
+              Built by <span className="text-[#8C2B32]">Creetadevs</span>.
             </h1>
 
             {/* Supporting Text */}

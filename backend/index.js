@@ -202,7 +202,7 @@ app.post('/api/contact', rateLimiter, async (req, res) => {
     console.error('Contact endpoint error:', error);
     return res.status(500).json({
       success: false,
-      error: 'An unexpected error occurred while sending your message. Please try again or email us directly at hello@creetadevs.com'
+      error: `An unexpected error occurred while sending your message. Please try again or email us directly at ${process.env.CONTACT_EMAIL || 'hello@creetadevs.com'}`
     });
   }
 });

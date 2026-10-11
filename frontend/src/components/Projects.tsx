@@ -98,7 +98,7 @@ export const Projects: React.FC = () => {
     <section
       id="work"
       ref={sectionRef}
-      className="py-12 sm:py-20 md:py-28 bg-white relative font-['Manrope']"
+      className="py-6 sm:py-12 md:py-16 bg-white relative font-['Manrope']"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         

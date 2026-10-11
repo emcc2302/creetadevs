@@ -132,7 +132,7 @@ export const WhyCreetadevs: React.FC = () => {
     <section
       id="about"
       ref={sectionRef}
-      className="py-12 sm:py-20 md:py-28 bg-[#FDFBFB] relative overflow-hidden"
+      className="py-6 sm:py-12 md:py-16 bg-[#FDFBFB] relative overflow-hidden"
     >
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 left-0 w-96 h-96 bg-[#8C2B32]/4 rounded-full blur-3xl pointer-events-none" />
@@ -144,7 +144,7 @@ export const WhyCreetadevs: React.FC = () => {
           {/* Left Column: 3D Isometric Illustration with Floating Overlays */}
           <div
             ref={illusRef}
-            className="lg:col-span-6 relative flex items-center justify-center select-none"
+            className="lg:col-span-6 relative flex items-center justify-center select-none lg:order-1 order-2"
           >
             <div className="relative w-full max-w-[340px] sm:max-w-[500px]">
               {/* Primary 3D Illustration */}
@@ -195,23 +195,13 @@ export const WhyCreetadevs: React.FC = () => {
                 </div>
                 <span className="text-[9px] sm:text-[10px] font-bold text-[#0F172A]">Product Mindset</span>
               </div>
-
-              {/* Floating 3D Spheres */}
-              <div
-                ref={floatSphere1Ref}
-                className="absolute -top-3 left-2 sm:-top-4 sm:left-4 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-tr from-[#8C2B32] to-[#B33E47] shadow-md -z-10"
-              />
-              <div
-                ref={floatSphere2Ref}
-                className="absolute bottom-8 -left-3 sm:bottom-10 sm:-left-6 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-gradient-to-tr from-[#F2D6DC] to-white shadow-md -z-10"
-              />
             </div>
           </div>
 
           {/* Right Column: Why Creetadevs Narrative & Benefits */}
           <div
             ref={contentRef}
-            className="lg:col-span-6 flex flex-col items-start"
+            className="lg:col-span-6 flex flex-col items-start lg:order-2 order-1"
           >
             {/* Eyebrow */}
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF2F4] border border-[#8C2B32]/15 text-[#8C2B32] text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3 sm:mb-4">

@@ -52,7 +52,7 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="bg-[#FAFBFD] border-t-2 border-slate-300 pt-10 pb-8 sm:pt-16 sm:pb-12 text-[#0F172A] font-['Manrope'] relative overflow-hidden">
+    <footer className="bg-[#FAFBFD] pt-8 pb-8 sm:pt-12 sm:pb-12 text-[#0F172A] font-['Manrope'] relative overflow-hidden">
       {/* Top subtle brand ambient glow */}
       <div className="absolute top-0 left-1/4 w-96 h-32 bg-[#8C2B32]/5 rounded-full blur-3xl pointer-events-none -z-10" />
 
@@ -71,7 +71,7 @@ export const Footer: React.FC = () => {
               <img
                 src="/logo.png"
                 alt="Creetadevs Logo"
-                className="h-8 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                className="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </a>
 
@@ -86,11 +86,11 @@ export const Footer: React.FC = () => {
                 <span>Kolkata, India • Global Remote Delivery</span>
               </div>
               <a
-                href="mailto:hello@creetadevs.com"
+                href={`mailto:${import.meta.env.VITE_CONTACT_EMAIL || 'hello@creetadevs.com'}`}
                 className="flex items-center gap-2 sm:gap-2.5 text-[11px] sm:text-xs font-bold text-slate-800 hover:text-[#8C2B32] bg-white px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl border border-slate-200 hover:border-[#8C2B32]/40 transition-colors shadow-2xs"
               >
                 <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8C2B32] shrink-0" />
-                <span>hello@creetadevs.com</span>
+                <span>{import.meta.env.VITE_CONTACT_EMAIL || 'hello@creetadevs.com'}</span>
               </a>
               <div className="flex items-center gap-2 sm:gap-2.5 text-[11px] sm:text-xs font-semibold text-slate-700 bg-white px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl border border-slate-200 shadow-2xs">
                 <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8C2B32] shrink-0" />
@@ -115,7 +115,7 @@ export const Footer: React.FC = () => {
 
               {/* Facebook */}
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/people/Creetadevs/61594645469924/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook"

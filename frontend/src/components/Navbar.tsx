@@ -104,7 +104,7 @@ export const Navbar: React.FC = () => {
             <img
               src="/logo.png"
               alt="Creetadevs Logo"
-              className="h-9 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-12 sm:h-14 lg:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </a>
 
@@ -212,7 +212,7 @@ export const Navbar: React.FC = () => {
             <ArrowRight className="w-4 h-4" />
           </a>
           <p className="text-[11px] sm:text-xs text-center text-slate-500">
-            hello@creetadevs.com • Kolkata, India
+            {import.meta.env.VITE_CONTACT_EMAIL || 'hello@creetadevs.com'} • Kolkata, India
           </p>
         </div>
       </div>
