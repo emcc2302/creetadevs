@@ -11,9 +11,15 @@
     "dev": "npm run dev --workspace=frontend",
     "dev:frontend": "npm run dev --workspace=frontend",
     "dev:backend": "npm run dev --workspace=backend",
-    "build": "npm run build --workspace=frontend && cp -r dist frontend/dist",
+    "build": "npm run build --workspace=frontend",
     "build:frontend": "npm run build --workspace=frontend",
     "lint": "npm run lint --workspace=frontend"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.1",
+    "express": "^5.2.1",
+    "nodemailer": "^10.0.10"
   },
   "devDependencies": {
     "concurrently": "^10.0.5"
