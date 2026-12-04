@@ -86,11 +86,11 @@ export const Footer: React.FC = () => {
                 <span>Kolkata, India • Global Remote Delivery</span>
               </div>
               <a
-                href={`mailto:${import.meta.env.VITE_CONTACT_EMAIL || 'hello@creetadevs.com'}`}
+                href={`mailto:${import.meta.env.VITE_CONTACT_EMAIL || 'info@creetadevs.com'}`}
                 className="flex items-center gap-2 sm:gap-2.5 text-[11px] sm:text-xs font-bold text-slate-800 hover:text-[#8C2B32] bg-white px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl border border-slate-200 hover:border-[#8C2B32]/40 transition-colors shadow-2xs"
               >
                 <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8C2B32] shrink-0" />
-                <span>{import.meta.env.VITE_CONTACT_EMAIL || 'hello@creetadevs.com'}</span>
+                <span>{import.meta.env.VITE_CONTACT_EMAIL || 'info@creetadevs.com'}</span>
               </a>
               <div className="flex items-center gap-2 sm:gap-2.5 text-[11px] sm:text-xs font-semibold text-slate-700 bg-white px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl border border-slate-200 shadow-2xs">
                 <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8C2B32] shrink-0" />

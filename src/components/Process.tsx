@@ -261,9 +261,9 @@ export const Process: React.FC = () => {
                 // No runSequence() here.
                 // Animation ends permanently.
               }, 800);
-            }, 1800);
+            }, 1200);
           }, 800);
-        }, 1800);
+        }, 800);
       }, 800);
     }, 1200);
   };
