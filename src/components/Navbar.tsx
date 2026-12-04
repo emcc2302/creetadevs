@@ -212,7 +212,7 @@ export const Navbar: React.FC = () => {
             <ArrowRight className="w-4 h-4" />
           </a>
           <p className="text-[11px] sm:text-xs text-center text-slate-500">
-            {import.meta.env.VITE_CONTACT_EMAIL || 'hello@creetadevs.com'} • Kolkata, India
+            {import.meta.env.VITE_CONTACT_EMAIL || 'info@creetadevs.com'} • Kolkata, India
           </p>
         </div>
       </div>

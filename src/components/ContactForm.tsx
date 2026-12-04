@@ -20,6 +20,7 @@ import {
 interface FormData {
   name: string;
   email: string;
+  phone: string;
   projectType: string;
   message: string;
   honeypot: string;
@@ -93,6 +94,7 @@ export const ContactForm: React.FC = () => {
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
+    phone: '',
     projectType: '',
     message: '',
     honeypot: '',
@@ -118,15 +120,35 @@ export const ContactForm: React.FC = () => {
 
   const validate = () => {
     const errors: Record<string, string> = {};
-    if (!formData.name.trim()) errors.name = 'Please enter your name.';
-    if (!formData.email.trim()) {
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedPhone = formData.phone.trim();
+    const trimmedMessage = formData.message.trim();
+
+    if (!trimmedName || trimmedName.length < 2) {
+      errors.name = 'Name must be at least 2 characters.';
+    } else if (trimmedName.length > 100) {
+      errors.name = 'Name must be 100 characters or fewer.';
+    }
+
+    if (!trimmedEmail) {
       errors.email = 'Please enter your email.';
-    } else if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(formData.email)) {
+    } else if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(trimmedEmail)) {
       errors.email = 'Please enter a valid email address.';
     }
+
+    if (!trimmedPhone) {
+      errors.phone = 'Please enter your 10-digit phone number.';
+    } else if (!/^\d{10}$/.test(trimmedPhone)) {
+      errors.phone = 'Phone number must be exactly 10 digits.';
+    }
+
     if (!formData.projectType) errors.projectType = 'Please select a project type.';
-    if (!formData.message.trim() || formData.message.length < 10) {
+
+    if (!trimmedMessage || trimmedMessage.length < 10) {
       errors.message = 'Please provide a brief description (at least 10 characters).';
+    } else if (trimmedMessage.length > 3000) {
+      errors.message = 'Message is too long (maximum 3000 characters).';
     }
     return errors;
   };
@@ -139,6 +161,11 @@ export const ContactForm: React.FC = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
+    if (name === 'phone') {
+      const digitsOnly = value.replace(/\D/g, '').slice(0, 10);
+      setFormData((prev) => ({ ...prev, phone: digitsOnly }));
+      return;
+    }
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -156,6 +183,7 @@ export const ContactForm: React.FC = () => {
     setTouched({
       name: true,
       email: true,
+      phone: true,
       projectType: true,
       message: true,
     });
@@ -171,10 +199,18 @@ export const ContactForm: React.FC = () => {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          phone: `+91 ${formData.phone}`,
+        }),
       });
 
-      const data = await response.json();
+      let data: { success?: boolean; message?: string; error?: string } = {};
+      try {
+        data = await response.json();
+      } catch {
+        // Non-JSON response
+      }
 
       if (response.ok && data.success) {
         setStatusMessage({
@@ -184,6 +220,7 @@ export const ContactForm: React.FC = () => {
         setFormData({
           name: '',
           email: '',
+          phone: '',
           projectType: '',
           message: '',
           honeypot: '',
@@ -198,7 +235,7 @@ export const ContactForm: React.FC = () => {
     } catch {
       setStatusMessage({
         type: 'error',
-        text: `Network error connecting to the server. Please email us directly at ${import.meta.env.VITE_CONTACT_EMAIL || 'hello@creetadevs.com'}.`,
+        text: `Network error connecting to the server. Please email us directly at ${import.meta.env.VITE_CONTACT_EMAIL || 'info@creetadevs.com'}.`,
       });
     } finally {
       setLoading(false);
@@ -206,7 +243,17 @@ export const ContactForm: React.FC = () => {
   };
 
   return (
-    <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 border border-slate-200/80 shadow-[0_16px_40px_rgba(15,23,42,0.04)] relative font-['Manrope']">
+    <div className="w-full h-full flex flex-col bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 border border-slate-200/80 shadow-[0_16px_40px_rgba(15,23,42,0.04)] relative font-['Manrope']">
+      {/* Form Header */}
+      <div className="mb-5 sm:mb-6 pb-4 sm:pb-5 border-b border-slate-100">
+        <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">
+          Contact <span className="text-[#8C2B32]">Us</span>
+        </h3>
+        <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          Fill out the form below and our team will get back to you shortly.
+        </p>
+      </div>
+
       {statusMessage && (
         <div
           className={`mb-4 sm:mb-6 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl flex items-start gap-3 text-xs sm:text-sm ${
@@ -228,7 +275,7 @@ export const ContactForm: React.FC = () => {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-3.5 sm:space-y-5">
+      <form onSubmit={handleSubmit} noValidate className="flex-1 flex flex-col gap-3.5 sm:gap-5">
         {/* Anti-spam Honeypot */}
         <div className="hidden" aria-hidden="true">
           <input
@@ -292,112 +339,164 @@ export const ContactForm: React.FC = () => {
           </div>
         </div>
 
-        {/* Custom Professional Project Type Dropdown with Icons */}
-        <div ref={dropdownRef} className="relative">
-          <label className="block text-[11px] sm:text-xs font-bold text-[#0F172A] uppercase tracking-wider mb-1.5 sm:mb-2">
-            Project Type <span className="text-[#8C2B32]">*</span>
-          </label>
-
-          {/* Custom Trigger Button */}
-          <button
-            type="button"
-            onClick={() => setDropdownOpen(!dropdownOpen)}
-            onBlur={() => handleBlur('projectType')}
-            className={`w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-slate-50 border text-left text-xs sm:text-sm flex items-center justify-between transition-all cursor-pointer ${
-              dropdownOpen
-                ? 'border-[#8C2B32] bg-white ring-2 ring-[#8C2B32]/15 shadow-sm'
-                : touched.projectType && errors.projectType
-                ? 'border-rose-400 bg-white ring-2 ring-rose-200'
-                : 'border-slate-200 hover:border-slate-300 focus:border-[#8C2B32]'
-            }`}
-          >
-            {selectedOptionObj ? (
-              <div className="flex items-center gap-2.5">
-                <div className="w-6 h-6 rounded-lg bg-[#FDF2F4] text-[#8C2B32] flex items-center justify-center shrink-0">
-                  {selectedOptionObj.icon}
-                </div>
-                <span className="font-semibold text-[#0F172A]">
-                  {selectedOptionObj.label}
-                </span>
+        {/* Phone & Project Type Row */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5">
+          {/* Phone */}
+          <div>
+            <label htmlFor="phone" className="block text-[11px] sm:text-xs font-bold text-[#0F172A] uppercase tracking-wider mb-1.5 sm:mb-2">
+              Phone Number <span className="text-[#8C2B32]">*</span>
+            </label>
+            <div className="flex items-stretch gap-2">
+              {/* Locked Country Code Input (+91 India) */}
+              <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2.5 sm:py-3 rounded-xl bg-slate-100 border border-slate-200 shrink-0 select-none">
+                <svg className="w-5 h-3.5 rounded-[2px] shrink-0 border border-slate-200/80" viewBox="0 0 24 16" aria-hidden="true">
+                  <rect width="24" height="5.33" y="0" fill="#FF9933" />
+                  <rect width="24" height="5.34" y="5.33" fill="#FFFFFF" />
+                  <rect width="24" height="5.33" y="10.67" fill="#138808" />
+                  <circle cx="12" cy="8" r="1.9" fill="none" stroke="#000080" strokeWidth="0.7" />
+                  <circle cx="12" cy="8" r="0.45" fill="#000080" />
+                </svg>
+                <input
+                  type="text"
+                  value="+91"
+                  readOnly
+                  tabIndex={-1}
+                  aria-label="Country code +91"
+                  className="w-7 bg-transparent text-xs sm:text-sm font-bold text-[#0F172A] focus:outline-none cursor-default select-none pointer-events-none"
+                />
               </div>
-            ) : (
-              <span className="text-slate-400">Select a service</span>
+
+              {/* 10-Digit Number Input */}
+              <input
+                id="phone"
+                type="tel"
+                inputMode="numeric"
+                pattern="[0-9]{10}"
+                maxLength={10}
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
+                onBlur={() => handleBlur('phone')}
+                placeholder="8328796973"
+                className={`w-full min-w-0 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-slate-50 border text-xs sm:text-sm text-[#0F172A] placeholder:text-slate-400 focus:bg-white focus:outline-none transition-all ${
+                  touched.phone && errors.phone
+                    ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
+                    : 'border-slate-200 focus:border-[#8C2B32] focus:ring-2 focus:ring-[#8C2B32]/15'
+                }`}
+              />
+            </div>
+            {touched.phone && errors.phone && (
+              <p className="mt-1.5 text-xs text-rose-500">{errors.phone}</p>
+            )}
+          </div>
+
+          {/* Custom Professional Project Type Dropdown with Icons */}
+          <div ref={dropdownRef} className="relative">
+            <label className="block text-[11px] sm:text-xs font-bold text-[#0F172A] uppercase tracking-wider mb-1.5 sm:mb-2">
+              Project Type <span className="text-[#8C2B32]">*</span>
+            </label>
+
+            {/* Custom Trigger Button */}
+            <button
+              type="button"
+              onClick={() => setDropdownOpen(!dropdownOpen)}
+              onBlur={() => handleBlur('projectType')}
+              className={`w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-slate-50 border text-left text-xs sm:text-sm flex items-center justify-between transition-all cursor-pointer ${
+                dropdownOpen
+                  ? 'border-[#8C2B32] bg-white ring-2 ring-[#8C2B32]/15 shadow-sm'
+                  : touched.projectType && errors.projectType
+                  ? 'border-rose-400 bg-white ring-2 ring-rose-200'
+                  : 'border-slate-200 hover:border-slate-300 focus:border-[#8C2B32]'
+              }`}
+            >
+              {selectedOptionObj ? (
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-6 h-6 rounded-lg bg-[#FDF2F4] text-[#8C2B32] flex items-center justify-center shrink-0">
+                    {selectedOptionObj.icon}
+                  </div>
+                  <span className="font-semibold text-[#0F172A] truncate">
+                    {selectedOptionObj.label}
+                  </span>
+                </div>
+              ) : (
+                <span className="text-slate-400">Select a service</span>
+              )}
+
+              <ChevronDown
+                className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-300 ${
+                  dropdownOpen ? 'rotate-180 text-[#8C2B32]' : ''
+                }`}
+              />
+            </button>
+
+            {/* Dropdown Menu Popover with Icons */}
+            {dropdownOpen && (
+              <div className="absolute top-full left-0 right-0 mt-2 z-50 bg-white rounded-2xl border-2 border-slate-200/90 shadow-[0_20px_40px_rgba(15,23,42,0.14)] p-1.5 max-h-72 overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-200">
+                <div className="space-y-1">
+                  {projectOptions.map((opt) => {
+                    const isSelected = formData.projectType === opt.value;
+                    return (
+                      <div
+                        key={opt.value}
+                        onClick={() => selectProjectOption(opt.value)}
+                        className={`flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all group ${
+                          isSelected
+                            ? 'bg-[#FDF2F4] text-[#8C2B32]'
+                            : 'hover:bg-slate-50 text-[#0F172A]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <div
+                            className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-all ${
+                              isSelected
+                                ? 'bg-[#8C2B32] text-white'
+                                : 'bg-[#FDF2F4] group-hover:bg-[#8C2B32] text-[#8C2B32] group-hover:text-white'
+                            }`}
+                          >
+                            {opt.icon}
+                          </div>
+                          <div className="flex flex-col text-left">
+                            <span className={`text-xs font-bold leading-tight ${isSelected ? 'text-[#8C2B32]' : 'group-hover:text-[#8C2B32]'}`}>
+                              {opt.label}
+                            </span>
+                            <span className="text-[10px] text-slate-500 font-normal leading-tight mt-0.5">
+                              {opt.description}
+                            </span>
+                          </div>
+                        </div>
+
+                        {isSelected && (
+                          <div className="w-5 h-5 rounded-full bg-[#8C2B32] text-white flex items-center justify-center shrink-0 shadow-xs ml-2">
+                            <Check className="w-3 h-3 stroke-[3]" />
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             )}
 
-            <ChevronDown
-              className={`w-4 h-4 text-slate-400 transition-transform duration-300 ${
-                dropdownOpen ? 'rotate-180 text-[#8C2B32]' : ''
-              }`}
-            />
-          </button>
-
-          {/* Dropdown Menu Popover with Icons */}
-          {dropdownOpen && (
-            <div className="absolute top-full left-0 right-0 mt-2 z-50 bg-white rounded-2xl border-2 border-slate-200/90 shadow-[0_20px_40px_rgba(15,23,42,0.14)] p-1.5 max-h-72 overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-200">
-              <div className="space-y-1">
-                {projectOptions.map((opt) => {
-                  const isSelected = formData.projectType === opt.value;
-                  return (
-                    <div
-                      key={opt.value}
-                      onClick={() => selectProjectOption(opt.value)}
-                      className={`flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all group ${
-                        isSelected
-                          ? 'bg-[#FDF2F4] text-[#8C2B32]'
-                          : 'hover:bg-slate-50 text-[#0F172A]'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <div
-                          className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-all ${
-                            isSelected
-                              ? 'bg-[#8C2B32] text-white'
-                              : 'bg-[#FDF2F4] group-hover:bg-[#8C2B32] text-[#8C2B32] group-hover:text-white'
-                          }`}
-                        >
-                          {opt.icon}
-                        </div>
-                        <div className="flex flex-col text-left">
-                          <span className={`text-xs font-bold leading-tight ${isSelected ? 'text-[#8C2B32]' : 'group-hover:text-[#8C2B32]'}`}>
-                            {opt.label}
-                          </span>
-                          <span className="text-[10px] text-slate-500 font-normal leading-tight mt-0.5">
-                            {opt.description}
-                          </span>
-                        </div>
-                      </div>
-
-                      {isSelected && (
-                        <div className="w-5 h-5 rounded-full bg-[#8C2B32] text-white flex items-center justify-center shrink-0 shadow-xs ml-2">
-                          <Check className="w-3 h-3 stroke-[3]" />
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {touched.projectType && errors.projectType && (
-            <p className="mt-1.5 text-xs text-rose-500">{errors.projectType}</p>
-          )}
+            {touched.projectType && errors.projectType && (
+              <p className="mt-1.5 text-xs text-rose-500">{errors.projectType}</p>
+            )}
+          </div>
         </div>
 
         {/* Message */}
-        <div>
+        <div className="flex-1 flex flex-col">
           <label htmlFor="message" className="block text-[11px] sm:text-xs font-bold text-[#0F172A] uppercase tracking-wider mb-1.5 sm:mb-2">
             Your Message <span className="text-[#8C2B32]">*</span>
           </label>
           <textarea
             id="message"
             name="message"
-            rows={3}
+            rows={4}
             value={formData.message}
             onChange={handleChange}
             onBlur={() => handleBlur('message')}
             placeholder="Tell us about your project, timeline, and goals..."
-            className={`w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-slate-50 border text-xs sm:text-sm text-[#0F172A] placeholder:text-slate-400 focus:bg-white focus:outline-none transition-all resize-y ${
+            className={`w-full flex-1 min-h-[120px] px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-slate-50 border text-xs sm:text-sm text-[#0F172A] placeholder:text-slate-400 focus:bg-white focus:outline-none transition-all resize-y ${
               touched.message && errors.message
                 ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
                 : 'border-slate-200 focus:border-[#8C2B32] focus:ring-2 focus:ring-[#8C2B32]/15'

@@ -1,53 +1,50 @@
 # Creetadevs — Technology Services & Software Development
 
-Modern web platform for Creetadevs, featuring interactive 3D WebGL animations, high-conversion contact inquiries, and responsive mobile-first UI.
+Modern web platform for Creetadevs built with React 19, TypeScript, Vite, Tailwind CSS, and a Vercel Serverless Function for SMTP contact form delivery.
 
----
-
-## 📁 Project Architecture
-
-The project is structured into two clean directories:
+## Project Structure
 
 ```text
-creetadevs/
-├── frontend/                  # Client-side React 19 + TypeScript + Vite + Tailwind CSS
-│   ├── public/                # Static assets, branding logo & project images
-│   ├── src/                   # React components, pages & styles
-│   ├── index.html             # Application entry point with Manrope typography
-│   ├── package.json           # Frontend dependencies and scripts
-│   ├── tsconfig.json          # TypeScript configuration
-│   └── vite.config.ts         # Vite configuration with /api backend proxy
-│
-├── backend/                   # Node.js + Express API Server
-│   ├── index.js               # Express server, inquiry rate limiting & Nodemailer
-│   ├── package.json           # Backend dependencies and scripts
-│   └── .env.example           # SMTP & server environment variable template
-│
-├── package.json               # Root workspace orchestrator for concurrent execution
-├── .gitignore
-└── README.md
+├── api/
+│   └── contact.ts      # Vercel Serverless Function (Nodemailer + SMTP)
+├── public/             # Static assets & branding images
+├── src/                # React components, styles & 3D scenes
+├── index.html          # Application entry point
+├── package.json        # Dependencies and scripts
+├── vite.config.ts      # Vite config + local /api/contact dev middleware
+└── .env.example        # Environment variable template
 ```
 
----
+## Getting Started
 
-## 🚀 Getting Started
+1. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-### 1. Install Dependencies
-Run from the root directory:
-```bash
-npm install
-```
+2. **Configure environment variables**
+   Copy `.env.example` to `.env` and fill in your domain mailbox SMTP details.
 
-### 2. Run Both Frontend and Backend Concurrently
-```bash
-npm run dev
-# or
-npm run start
-```
-- **Frontend App**: `http://localhost:5173`
-- **Backend API**: `http://localhost:5000`
+3. **Run locally**
+   ```bash
+   npm run dev
+   ```
+   Opens at `http://localhost:3000` with `/api/contact` handled automatically.
 
-### 3. Individual Commands
-- **Frontend Only**: `npm run dev:frontend` (or `cd frontend && npm run dev`)
-- **Backend Only**: `npm run dev:backend` (or `cd backend && npm run dev`)
-- **Build Production Bundle**: `npm run build` (or `cd frontend && npm run build`)
+4. **Build & lint**
+   ```bash
+   npm run lint
+   npm run build
+   ```
+
+## Deploying to Vercel
+
+1. Import the repository into Vercel (framework preset: **Vite**, build command: `npm run build`, output directory: `dist`).
+2. Add your environment variables in **Vercel Project Settings → Environment Variables**:
+   - `VITE_CONTACT_EMAIL`
+   - `CONTACT_EMAIL`
+   - `SMTP_HOST`
+   - `SMTP_PORT` (`465` for SSL or `587` for STARTTLS)
+   - `SMTP_USER`
+   - `SMTP_PASSWORD`
+3. Deploy — Vercel automatically serves the Vite app and runs `api/contact.ts` at `/api/contact`.
