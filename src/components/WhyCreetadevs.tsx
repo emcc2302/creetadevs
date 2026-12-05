@@ -1,11 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import {
   ArrowRightIcon,
-  DeliveryIcon,
-  PartnershipIcon,
   PrecisionTargetIcon,
   ProductMindsetIcon,
-  QualityIcon,
   ScalabilityIcon,
 } from './BrandIcons';
 import gsap from 'gsap';
