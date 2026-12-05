@@ -68,7 +68,7 @@ export const Contact: React.FC = () => {
     <section
       id="contact"
       ref={sectionRef}
-      className="py-6 sm:py-12 md:pt-16 md:pb-24 bg-[#FBFBFB] relative isolate overflow-hidden font-['Manrope']"
+      className="py-6 sm:py-12 md:pt-16 md:pb-24 bg-[#FBFBFB] relative isolate overflow-hidden"
     >
       {/* Organic Flowing Atmospheric Waves & Pearls in Contact */}
       <ContactAtmosphericWaves />
@@ -82,19 +82,19 @@ export const Contact: React.FC = () => {
             className="lg:col-span-5 flex flex-col items-start"
           >
             {/* Eyebrow */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF2F4] border border-[#8C2B32]/15 text-[#8C2B32] text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3 sm:mb-4">
+            <div className="font-subheading inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF2F4] border border-[#8C2B32]/15 text-[#8C2B32] text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3 sm:mb-4">
               <Sparkles className="w-3.5 h-3.5" />
               <span>LET’S WORK TOGETHER</span>
             </div>
 
             {/* Headline */}
-            <h2 className="text-2xl sm:text-4xl lg:text-[44px] font-extrabold text-[#0F172A] tracking-tight leading-tight mb-3 sm:mb-5">
+            <h2 className="font-heading text-2xl sm:text-4xl lg:text-[44px] font-extrabold text-[#0F172A] tracking-tight leading-tight mb-3 sm:mb-5">
               Have a Project<br />
               <span className="text-[#8C2B32]">in Mind?</span>
             </h2>
 
             {/* Supporting description */}
-            <p className="text-xs sm:text-base text-slate-600 leading-relaxed mb-6 sm:mb-10 max-w-md">
+            <p className="font-subheading text-xs sm:text-base text-slate-600 leading-relaxed mb-6 sm:mb-10 max-w-md">
               Tell us about your idea and we’ll get back to you directly via email. Whether you need a full smart contract audit, custom DApp, or high-throughput enterprise platform, our engineers are ready.
             </p>
 
@@ -112,7 +112,7 @@ export const Contact: React.FC = () => {
                   <span className="text-sm sm:text-base font-bold text-[#0F172A] group-hover:text-[#8C2B32] transition-colors">
                     {import.meta.env.VITE_CONTACT_EMAIL || 'info@creetadevs.com'}
                   </span>
-                  <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+                  <p className="font-subheading text-[11px] sm:text-xs text-slate-500 mt-0.5">
                     We usually reply within 24 hours.
                   </p>
                 </div>
@@ -134,7 +134,7 @@ export const Contact: React.FC = () => {
                   <span className="text-sm sm:text-base font-bold text-[#0F172A] group-hover:text-[#8C2B32] transition-colors">
                     +91 8328796973
                   </span>
-                  <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+                  <p className="font-subheading text-[11px] sm:text-xs text-slate-500 mt-0.5">
                     Chat with us directly on WhatsApp.
                   </p>
                 </div>
@@ -146,10 +146,10 @@ export const Contact: React.FC = () => {
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="text-sm sm:text-base font-bold text-[#0F172A]">
+                  <h4 className="font-sans text-sm sm:text-base font-bold text-[#0F172A]">
                     Kolkata, India
                   </h4>
-                  <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+                  <p className="font-subheading text-[11px] sm:text-xs text-slate-500 mt-0.5">
                     Available for global projects & remote collaboration.
                   </p>
                 </div>

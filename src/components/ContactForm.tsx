@@ -243,13 +243,13 @@ export const ContactForm: React.FC = () => {
   };
 
   return (
-    <div className="w-full h-full flex flex-col bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 border border-slate-200/80 shadow-[0_16px_40px_rgba(15,23,42,0.04)] relative font-['Manrope']">
+    <div className="w-full h-full flex flex-col bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 border border-slate-200/80 shadow-[0_16px_40px_rgba(15,23,42,0.04)] relative">
       {/* Form Header */}
       <div className="mb-5 sm:mb-6 pb-4 sm:pb-5 border-b border-slate-100">
-        <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">
+        <h3 className="font-heading text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">
           Contact <span className="text-[#8C2B32]">Us</span>
         </h3>
-        <p className="text-xs sm:text-sm text-slate-500 mt-1">
+        <p className="font-subheading text-xs sm:text-sm text-slate-500 mt-1">
           Fill out the form below and our team will get back to you shortly.
         </p>
       </div>

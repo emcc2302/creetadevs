@@ -188,7 +188,7 @@ export const Navbar: React.FC = () => {
         className="fixed inset-0 z-40 bg-[#FBFBFB]/98 backdrop-blur-xl flex flex-col justify-between pt-20 pb-8 sm:pt-24 sm:pb-10 px-5 sm:px-6 md:hidden opacity-0 pointer-events-none"
       >
         <div className="flex flex-col gap-3 sm:gap-4 mt-4 sm:mt-6">
-          <span className="text-[11px] sm:text-xs font-bold tracking-widest text-[#8C2B32] uppercase">Navigation</span>
+          <span className="font-subheading text-[11px] sm:text-xs font-bold tracking-widest text-[#8C2B32] uppercase">Navigation</span>
           {navLinks.map((link) => (
             <a
               key={link.name}

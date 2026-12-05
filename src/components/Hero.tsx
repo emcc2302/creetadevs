@@ -1,9 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Play, X } from 'lucide-react';
-import gsap from 'gsap';
-import { HeroScene } from './HeroScene';
-import { Pearl } from './Pearl';
-import { HeroAtmosphericWaves } from './HeroAtmosphericWaves';
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowRight, Play, X } from "lucide-react";
+import gsap from "gsap";
+import { HeroScene } from "./HeroScene";
+import { Pearl } from "./Pearl";
+import { HeroAtmosphericWaves } from "./HeroAtmosphericWaves";
 
 export const Hero: React.FC = () => {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -17,46 +17,48 @@ export const Hero: React.FC = () => {
   const [showreelOpen, setShowreelOpen] = useState(false);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
       tl.fromTo(
         eyebrowRef.current,
         { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.7, delay: 0.2 }
+        { opacity: 1, y: 0, duration: 0.7, delay: 0.2 },
       )
         .fromTo(
           headingRef.current,
           { opacity: 0, y: 30 },
           { opacity: 1, y: 0, duration: 0.9 },
-          '-=0.4'
+          "-=0.4",
         )
         .fromTo(
           paragraphRef.current,
           { opacity: 0, y: 20 },
           { opacity: 1, y: 0, duration: 0.8 },
-          '-=0.5'
+          "-=0.5",
         )
         .fromTo(
           ctaRef.current,
           { opacity: 0, y: 20 },
           { opacity: 1, y: 0, duration: 0.7 },
-          '-=0.5'
+          "-=0.5",
         )
         .fromTo(
           trustRef.current,
           { opacity: 0, y: 15 },
           { opacity: 1, y: 0, duration: 0.6 },
-          '-=0.4'
+          "-=0.4",
         )
         .fromTo(
           sceneWrapperRef.current,
           { opacity: 0, scale: 0.92 },
-          { opacity: 1, scale: 1, duration: 1.1, ease: 'back.out(1.2)' },
-          '-=0.8'
+          { opacity: 1, scale: 1, duration: 1.1, ease: "back.out(1.2)" },
+          "-=0.8",
         );
     }, heroRef);
 
@@ -114,13 +116,12 @@ export const Hero: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
-          
           {/* Left Column: Messaging & CTAs */}
           <div className="lg:col-span-6 flex flex-col items-start text-left z-10">
             {/* Small Eyebrow */}
             <div
               ref={eyebrowRef}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDF2F4] border border-[#8C2B32]/15 text-[#8C2B32] text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-4 sm:mb-6"
+              className="font-subheading inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDF2F4] border border-[#8C2B32]/15 text-[#8C2B32] text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-4 sm:mb-6"
             >
               <span>BUILD • INNOVATE • SCALE</span>
             </div>
@@ -128,18 +129,21 @@ export const Hero: React.FC = () => {
             {/* Main Headline */}
             <h1
               ref={headingRef}
-              className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[#0F172A] tracking-tight leading-[1.14] mb-3 sm:mb-5"
+              className="font-heading text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[#0F172A] tracking-tight leading-[1.14] mb-3 sm:mb-5"
             >
-              Ideas to Products,<br />
+              Ideas to Products,
+              <br />
               Built by <span className="text-[#8C2B32]">Creetadevs</span>.
             </h1>
 
             {/* Supporting Text */}
             <p
               ref={paragraphRef}
-              className="text-sm sm:text-base text-slate-600 font-normal leading-relaxed max-w-xl mb-5 sm:mb-7"
+              className="font-subheading text-sm sm:text-base text-slate-600 font-normal leading-relaxed max-w-xl mb-5 sm:mb-7"
             >
-              We turn ambitious ideas into powerful digital products. From blockchain and DApps to full stack web apps, we build solutions that create real value.
+              We turn ambitious ideas into powerful digital products. From
+              blockchain and DApps to full stack web apps, we build solutions
+              that create real value.
             </p>
 
             {/* CTA Buttons Group */}
@@ -155,15 +159,17 @@ export const Hero: React.FC = () => {
                 <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
 
-              <button
-                onClick={() => setShowreelOpen(true)}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3.5 rounded-full text-xs sm:text-base font-semibold text-[#0F172A] bg-white hover:bg-slate-50 border border-slate-200/80 active:scale-95 shadow-xs transition-all duration-300 group"
-              >
-                <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#8C2B32]/10 flex items-center justify-center text-[#8C2B32] group-hover:bg-[#8C2B32] group-hover:text-white transition-colors duration-300">
-                  <Play className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-current ml-0.5" />
-                </div>
-                <span>Watch Showreel</span>
-              </button>
+              <a href="https://www.instagram.com/creetadevs/" target="_blank">
+                <button
+                  // onClick={() => setShowreelOpen(true)}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3.5 rounded-full text-xs sm:text-base font-semibold text-[#0F172A] bg-white hover:bg-slate-50 border border-slate-200/80 active:scale-95 shadow-xs transition-all duration-300 group"
+                >
+                  <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#8C2B32]/10 flex items-center justify-center text-[#8C2B32] group-hover:bg-[#8C2B32] group-hover:text-white transition-colors duration-300">
+                    <Play className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-current ml-0.5" />
+                  </div>
+                  <span>Watch Showreel</span>
+                </button>
+              </a>
             </div>
 
             {/* Trust Statement with Overlapping Avatars */}
@@ -171,30 +177,7 @@ export const Hero: React.FC = () => {
               ref={trustRef}
               className="flex items-center gap-3 sm:gap-4 pt-2 border-t border-slate-200/60 w-full sm:w-auto"
             >
-              <div className="flex -space-x-2 overflow-hidden shrink-0">
-                <img
-                  className="inline-block h-7 w-7 sm:h-8 sm:w-8 rounded-full ring-2 ring-white object-cover"
-                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80"
-                  alt="Client avatar"
-                />
-                <img
-                  className="inline-block h-7 w-7 sm:h-8 sm:w-8 rounded-full ring-2 ring-white object-cover"
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80"
-                  alt="Client avatar"
-                />
-                <img
-                  className="inline-block h-7 w-7 sm:h-8 sm:w-8 rounded-full ring-2 ring-white object-cover"
-                  src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80"
-                  alt="Client avatar"
-                />
-                <img
-                  className="inline-block h-7 w-7 sm:h-8 sm:w-8 rounded-full ring-2 ring-white object-cover"
-                  src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80"
-                  alt="Client avatar"
-                />
-              </div>
-
-              <span className="text-[11px] sm:text-xs md:text-sm font-medium text-slate-600 leading-snug">
+              <span className="font-subheading text-[11px] sm:text-xs md:text-sm font-medium text-slate-600 leading-snug">
                 Trusted by startups, businesses and creators worldwide.
               </span>
             </div>
@@ -207,7 +190,6 @@ export const Hero: React.FC = () => {
           >
             <HeroScene />
           </div>
-
         </div>
       </div>
 
@@ -221,9 +203,12 @@ export const Hero: React.FC = () => {
             >
               <X className="w-5 h-5" />
             </button>
-            <h3 className="text-xl font-bold text-[#0F172A] mb-2">Creetadevs Engineering Showreel</h3>
-            <p className="text-sm text-slate-600 mb-4">
-              A glimpse into our high-performance blockchain architectures, scalable web applications, and fintech platforms.
+            <h3 className="font-heading text-xl font-bold text-[#0F172A] mb-2">
+              Creetadevs Engineering Showreel
+            </h3>
+            <p className="font-subheading text-sm text-slate-600 mb-4">
+              A glimpse into our high-performance blockchain architectures,
+              scalable web applications, and fintech platforms.
             </p>
             <div className="aspect-video w-full rounded-xl bg-slate-900 flex flex-col items-center justify-center text-white p-8 relative overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-tr from-[#8C2B32]/40 to-[#0F172A]/80 flex items-center justify-center">
@@ -231,9 +216,10 @@ export const Hero: React.FC = () => {
                   <div className="w-16 h-16 rounded-full bg-[#8C2B32] text-white flex items-center justify-center mx-auto mb-4 shadow-lg animate-pulse">
                     <Play className="w-8 h-8 fill-current ml-1" />
                   </div>
-                  <h4 className="text-lg font-bold">Showreel 2026</h4>
-                  <p className="text-xs text-slate-300 mt-2">
-                    Turn ideas into production reality with Creetadevs full stack engineering.
+                  <h4 className="font-heading text-lg font-bold">Showreel 2026</h4>
+                  <p className="font-subheading text-xs text-slate-300 mt-2">
+                    Turn ideas into production reality with Creetadevs full
+                    stack engineering.
                   </p>
                 </div>
               </div>

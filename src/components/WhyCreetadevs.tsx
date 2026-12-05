@@ -204,19 +204,19 @@ export const WhyCreetadevs: React.FC = () => {
             className="lg:col-span-6 flex flex-col items-start lg:order-2 order-1"
           >
             {/* Eyebrow */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF2F4] border border-[#8C2B32]/15 text-[#8C2B32] text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3 sm:mb-4">
+            <div className="font-subheading inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF2F4] border border-[#8C2B32]/15 text-[#8C2B32] text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3 sm:mb-4">
               <Sparkles className="w-3.5 h-3.5" />
               <span>ABOUT CREETADEVS</span>
             </div>
 
             {/* Headline */}
-            <h2 className="text-2xl sm:text-4xl lg:text-[44px] font-extrabold text-[#0F172A] tracking-tight leading-[1.18] mb-4 sm:mb-6">
+            <h2 className="font-heading text-2xl sm:text-4xl lg:text-[44px] font-extrabold text-[#0F172A] tracking-tight leading-[1.18] mb-4 sm:mb-6">
               More Than Code.<br />
               <span className="text-[#8C2B32]">A True Partner.</span>
             </h2>
 
             {/* Supporting paragraph */}
-            <p className="text-sm sm:text-base lg:text-lg text-slate-600 font-normal leading-relaxed mb-6 sm:mb-10 max-w-xl">
+            <p className="font-subheading text-sm sm:text-base lg:text-lg text-slate-600 font-normal leading-relaxed mb-6 sm:mb-10 max-w-xl">
               We combine technical expertise with a product mindset to deliver reliable, scalable and future ready solutions. From architectural design to continuous deployment, we treat your product as our own.
             </p>
 
@@ -227,8 +227,8 @@ export const WhyCreetadevs: React.FC = () => {
                 <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#FDF2F4] border border-[#8C2B32]/20 text-[#8C2B32] flex items-center justify-center mb-2.5 sm:mb-3 group-hover:scale-105 group-hover:bg-[#8C2B32] group-hover:text-white transition-all duration-300 [&>svg]:w-4 [&>svg]:h-4 sm:[&>svg]:w-5 sm:[&>svg]:h-5">
                   <Gem className="w-5 h-5" />
                 </div>
-                <h4 className="text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#8C2B32] transition-colors mb-1">Quality Focused</h4>
-                <p className="text-[11px] sm:text-xs text-slate-500 group-hover:text-slate-600 leading-relaxed transition-colors">
+                <h4 className="font-heading text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#8C2B32] transition-colors mb-1">Quality Focused</h4>
+                <p className="font-subheading text-[11px] sm:text-xs text-slate-500 group-hover:text-slate-600 leading-relaxed transition-colors">
                   Clean, production-ready code built to enterprise audit standards.
                 </p>
               </div>
@@ -238,8 +238,8 @@ export const WhyCreetadevs: React.FC = () => {
                 <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#FDF2F4] border border-[#8C2B32]/20 text-[#8C2B32] flex items-center justify-center mb-2.5 sm:mb-3 group-hover:scale-105 group-hover:bg-[#8C2B32] group-hover:text-white transition-all duration-300 [&>svg]:w-4 [&>svg]:h-4 sm:[&>svg]:w-5 sm:[&>svg]:h-5">
                   <Clock className="w-5 h-5" />
                 </div>
-                <h4 className="text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#8C2B32] transition-colors mb-1">On-Time Delivery</h4>
-                <p className="text-[11px] sm:text-xs text-slate-500 group-hover:text-slate-600 leading-relaxed transition-colors">
+                <h4 className="font-heading text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#8C2B32] transition-colors mb-1">On-Time Delivery</h4>
+                <p className="font-subheading text-[11px] sm:text-xs text-slate-500 group-hover:text-slate-600 leading-relaxed transition-colors">
                   Clear sprint milestones, transparent progress, and strict deadlines.
                 </p>
               </div>
@@ -249,8 +249,8 @@ export const WhyCreetadevs: React.FC = () => {
                 <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#FDF2F4] border border-[#8C2B32]/20 text-[#8C2B32] flex items-center justify-center mb-2.5 sm:mb-3 group-hover:scale-105 group-hover:bg-[#8C2B32] group-hover:text-white transition-all duration-300 [&>svg]:w-4 [&>svg]:h-4 sm:[&>svg]:w-5 sm:[&>svg]:h-5">
                   <Users className="w-5 h-5" />
                 </div>
-                <h4 className="text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#8C2B32] transition-colors mb-1">Long Term Partnership</h4>
-                <p className="text-[11px] sm:text-xs text-slate-500 group-hover:text-slate-600 leading-relaxed transition-colors">
+                <h4 className="font-heading text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#8C2B32] transition-colors mb-1">Long Term Partnership</h4>
+                <p className="font-subheading text-[11px] sm:text-xs text-slate-500 group-hover:text-slate-600 leading-relaxed transition-colors">
                   Post-launch support and ongoing architectural scaling.
                 </p>
               </div>

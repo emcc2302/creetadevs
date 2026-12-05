@@ -98,7 +98,7 @@ export const Projects: React.FC = () => {
     <section
       id="work"
       ref={sectionRef}
-      className="py-6 sm:py-12 md:py-16 bg-white relative font-['Manrope']"
+      className="py-6 sm:py-12 md:py-16 bg-white relative"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -108,18 +108,18 @@ export const Projects: React.FC = () => {
           className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-14"
         >
           <div className="max-w-xl">
-            <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#FDF2F4] border border-[#8C2B32]/15 text-[#8C2B32] text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3 sm:mb-4">
+            <div className="font-subheading inline-flex items-center px-3 py-1 rounded-full bg-[#FDF2F4] border border-[#8C2B32]/15 text-[#8C2B32] text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3 sm:mb-4">
               SELECTED PROJECTS
             </div>
 
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
+            <h2 className="font-heading text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
               Work That Solves Real<br />
               <span className="text-[#8C2B32]">Business Problems</span>
             </h2>
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 max-w-md">
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="font-subheading text-xs sm:text-sm text-slate-600 leading-relaxed">
               Explore our recent blockchain protocols, custom platforms, and web applications built for scale.
             </p>
             <a

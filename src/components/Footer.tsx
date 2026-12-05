@@ -52,7 +52,7 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="bg-[#FAFBFD] pt-8 pb-8 sm:pt-12 sm:pb-12 text-[#0F172A] font-['Manrope'] relative overflow-hidden">
+    <footer className="bg-[#FAFBFD] pt-8 pb-8 sm:pt-12 sm:pb-12 text-[#0F172A] relative overflow-hidden">
       {/* Top subtle brand ambient glow */}
       <div className="absolute top-0 left-1/4 w-96 h-32 bg-[#8C2B32]/5 rounded-full blur-3xl pointer-events-none -z-10" />
 
@@ -75,7 +75,7 @@ export const Footer: React.FC = () => {
               />
             </a>
 
-            <p className="text-xs sm:text-sm text-slate-800 font-semibold mb-4 sm:mb-5 leading-relaxed max-w-sm">
+            <p className="font-subheading text-xs sm:text-sm text-slate-800 font-semibold mb-4 sm:mb-5 leading-relaxed max-w-sm">
               Build Today. A Smarter Tomorrow. We engineer next-generation blockchain, web applications, and enterprise software platforms.
             </p>
 
@@ -143,7 +143,7 @@ export const Footer: React.FC = () => {
 
           {/* Services Column with Micro Icon Chips */}
           <div className="lg:col-span-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-4 flex items-center gap-2">
+            <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-slate-900 mb-4 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#8C2B32]" />
               <span>Services</span>
             </h4>
@@ -166,7 +166,7 @@ export const Footer: React.FC = () => {
 
           {/* Company Column with Micro Icon Chips */}
           <div className="lg:col-span-2">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-4 flex items-center gap-2">
+            <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-slate-900 mb-4 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#8C2B32]" />
               <span>Company</span>
             </h4>
@@ -189,11 +189,11 @@ export const Footer: React.FC = () => {
 
           {/* Newsletter Column */}
           <div className="lg:col-span-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-4 flex items-center gap-2">
+            <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-slate-900 mb-4 flex items-center gap-2">
               <Sparkles className="w-3.5 h-3.5 text-[#8C2B32]" />
               <span>Stay Updated</span>
             </h4>
-            <p className="text-xs sm:text-sm text-slate-800 font-medium mb-4 leading-relaxed">
+            <p className="font-subheading text-xs sm:text-sm text-slate-800 font-medium mb-4 leading-relaxed">
               Get occasional engineering insights, Web3 architecture updates, and project releases.
             </p>
 

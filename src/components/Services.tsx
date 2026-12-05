@@ -134,7 +134,7 @@ export const Services: React.FC = () => {
     <section
       id="services"
       ref={sectionRef}
-      className="py-6 sm:py-12 md:py-16 relative bg-[#FBFBFB] font-['Manrope'] overflow-hidden"
+      className="py-6 sm:py-12 md:py-16 relative bg-[#FBFBFB] overflow-hidden"
     >
       {/* 3D Atmospheric Pearl in Services background */}
       <div className="absolute top-10 -right-6 sm:-right-8 -z-10 pointer-events-none">
@@ -150,19 +150,19 @@ export const Services: React.FC = () => {
         >
           <div className="max-w-xl">
             {/* Eyebrow */}
-            <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#FDF2F4] border border-[#8C2B32]/15 text-[#8C2B32] text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3 sm:mb-4">
+            <div className="font-subheading inline-flex items-center px-3 py-1 rounded-full bg-[#FDF2F4] border border-[#8C2B32]/15 text-[#8C2B32] text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3 sm:mb-4">
               OUR SERVICES
             </div>
 
             {/* Headline */}
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
+            <h2 className="font-heading text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
               Development Services<br />
               for <span className="text-[#8C2B32]">What’s Next</span>
             </h2>
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 max-w-md">
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="font-subheading text-xs sm:text-sm text-slate-600 leading-relaxed">
               Tailored development solutions to help you launch faster, scale smarter and stay ahead.
             </p>
             <a

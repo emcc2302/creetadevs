@@ -307,24 +307,24 @@ export const Process: React.FC = () => {
     <section
       ref={sectionRef}
       id="process"
-      className="py-12 sm:py-16 md:py-24 relative isolate bg-[#FBFBFB] overflow-hidden font-['Manrope']"
+      className="py-12 sm:py-16 md:py-24 relative isolate bg-[#FBFBFB] overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-14">
           <div>
-            <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#FDF2F4] border border-[#8C2B32]/20 text-[#8C2B32] text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-2.5 sm:mb-3">
+            <div className="font-subheading inline-flex items-center px-3 py-1 rounded-full bg-[#FDF2F4] border border-[#8C2B32]/20 text-[#8C2B32] text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-2.5 sm:mb-3">
               OUR PROCESS
             </div>
 
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
+            <h2 className="font-heading text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
               From Idea to Launch
             </h2>
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-            <p className="text-xs sm:text-sm text-slate-600 max-w-sm leading-relaxed">
+            <p className="font-subheading text-xs sm:text-sm text-slate-600 max-w-sm leading-relaxed">
               A simple, transparent and automated milestone process to bring
               your ideas to life.
             </p>
@@ -451,7 +451,7 @@ export const Process: React.FC = () => {
                       </span>
 
                       <h3
-                        className={`text-sm font-bold ${
+                        className={`font-heading text-sm font-bold ${
                           isStepCelebrated
                             ? 'text-[#10B981]'
                             : isActive
@@ -464,7 +464,7 @@ export const Process: React.FC = () => {
                     </div>
 
                     {/* Description */}
-                    <p className="text-[11px] text-slate-500 leading-snug max-w-[175px] mb-2.5">
+                    <p className="font-subheading text-[11px] text-slate-500 leading-snug max-w-[175px] mb-2.5">
                       {step.description}
                     </p>
 
@@ -716,7 +716,7 @@ export const Process: React.FC = () => {
                   </span>
 
                   <h3
-                    className={`text-sm font-bold ${
+                    className={`font-heading text-sm font-bold ${
                       isStepCelebrated
                         ? 'text-[#10B981]'
                         : isActive
@@ -779,7 +779,7 @@ export const Process: React.FC = () => {
             </div>
 
             {/* Description */}
-            <p className="mt-3 text-[11px] sm:text-xs text-slate-500 leading-relaxed">
+            <p className="font-subheading mt-3 text-[11px] sm:text-xs text-slate-500 leading-relaxed">
               {step.description}
             </p>
 

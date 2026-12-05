@@ -10,7 +10,7 @@ interface ProjectCardProps {
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ title, category, image }) => {
   return (
-    <div className="project-card group flex flex-col bg-white rounded-2xl overflow-hidden border-2 border-slate-300 hover:border-[#8C2B32]/70 shadow-[0_4px_16px_rgba(15,23,42,0.04)] hover:shadow-[0_20px_35px_rgba(140,43,50,0.12)] hover:-translate-y-2 transition-all duration-300 font-['Manrope']">
+    <div className="project-card group flex flex-col bg-white rounded-2xl overflow-hidden border-2 border-slate-300 hover:border-[#8C2B32]/70 shadow-[0_4px_16px_rgba(15,23,42,0.04)] hover:shadow-[0_20px_35px_rgba(140,43,50,0.12)] hover:-translate-y-2 transition-all duration-300">
       {/* Project Image Thumbnail */}
       <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
         <img
@@ -24,7 +24,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ title, category, image
 
       {/* Card Content */}
       <div className="p-3.5 sm:p-4 flex flex-col justify-between flex-grow">
-        <h3 className="text-xs sm:text-sm lg:text-[15px] font-bold text-[#0F172A] group-hover:text-[#8C2B32] transition-colors leading-snug mb-2 tracking-tight">
+        <h3 className="font-heading text-xs sm:text-sm lg:text-[15px] font-bold text-[#0F172A] group-hover:text-[#8C2B32] transition-colors leading-snug mb-2 tracking-tight">
           {title}
         </h3>
 
