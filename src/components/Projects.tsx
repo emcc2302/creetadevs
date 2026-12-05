@@ -6,7 +6,17 @@ import { ProjectCard } from './ProjectCard';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const projectsData = [
+interface ProjectItem {
+  id: string;
+  title: string;
+  summary: string;
+  highlight: string;
+  category: string[];
+  image: string;
+  href?: string;
+}
+
+const projectsData: ProjectItem[] = [
   {
     id: 'defi',
     title: 'DeFi Analytics Platform',
@@ -34,10 +44,11 @@ const projectsData = [
   {
     id: 'realestate',
     title: 'Real Estate Marketplace',
-    summary: 'Location-first property discovery portal with smart filters, virtual tours, and agent CRM.',
+    summary: 'Royal Acre — architectural property discovery portal with verified listings, location filters, and direct representation.',
     highlight: 'Interactive Map Search',
     category: ['Real Estate', 'Web App'],
     image: '/projects/real-estate.jpg',
+    href: 'https://royalacre.creetadevs.com/',
   },
 ];
 
@@ -154,6 +165,7 @@ export const Projects: React.FC = () => {
               highlight={project.highlight}
               category={project.category}
               image={project.image}
+              href={project.href}
               isActive={activeId === project.id}
               onActivate={() => setActiveId(project.id)}
             />

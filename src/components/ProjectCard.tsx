@@ -8,6 +8,7 @@ interface ProjectCardProps {
   highlight: string;
   category: string[];
   image: string;
+  href?: string;
   isActive: boolean;
   onActivate: () => void;
 }
@@ -18,9 +19,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   highlight,
   category,
   image,
+  href = '#contact',
   isActive,
   onActivate,
 }) => {
+  const isExternal = href.startsWith('http://') || href.startsWith('https://');
   return (
     <article
       onMouseEnter={onActivate}
@@ -107,7 +110,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           </div>
 
           <a
-            href="#contact"
+            href={href}
+            target={isExternal ? '_blank' : undefined}
+            rel={isExternal ? 'noopener noreferrer' : undefined}
             onClick={(e) => e.stopPropagation()}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#8C2B32] hover:bg-[#731F25] text-white text-xs font-bold shrink-0 shadow-[0_8px_20px_rgba(140,43,50,0.35)] transition-all duration-300 hover:translate-x-0.5 self-start sm:self-auto"
           >
