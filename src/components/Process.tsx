@@ -3,11 +3,8 @@ import {
   MessageSquare,
   FileText,
   Code2,
-  Send,
-  ArrowRight,
-  Loader2,
-  CheckCircle2,
-  Sparkles,
+  Rocket,
+  Check,
 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -15,293 +12,180 @@ import { Pearl } from './Pearl';
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface ProcessStep {
-  num: string;
+interface ProcessPhase {
+  id: string;
   name: string;
+  cadence: string;
+  deliverableTitle: string;
   description: string;
-  processingLabel: string;
+  highlights: string[];
   icon: React.ReactNode;
 }
 
-const steps: ProcessStep[] = [
+const phases: ProcessPhase[] = [
   {
-    num: '01',
+    id: 'discuss',
     name: 'Discuss',
+    cadence: 'Discovery · Day 1–2',
+    deliverableTitle: 'Discovery Brief & Scope Lock',
     description:
-      'We listen to your vision, define product goals, and clarify core specifications.',
-    processingLabel: 'Gathering goals...',
-    icon: <MessageSquare className="w-4 h-4" />,
+      'We listen to your vision, map core user journeys, and align on technical requirements before writing a single line of code.',
+    highlights: [
+      'Business goals & KPI alignment',
+      'User flows & feature scope',
+      'Tech & chain architecture fit',
+    ],
+    icon: <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5" />,
   },
   {
-    num: '02',
+    id: 'plan',
     name: 'Plan',
+    cadence: 'Blueprint · Week 1',
+    deliverableTitle: 'Architecture & Sprint Blueprint',
     description:
-      'Architecture blueprints, technical scoping, UX wireframes, and sprint roadmaps.',
-    processingLabel: 'Synthesizing architecture...',
-    icon: <FileText className="w-4 h-4" />,
+      'Clear system architecture, database schemas, interactive UI wireframes, and sprint milestones with transparent timelines.',
+    highlights: [
+      'Interactive UI/UX flows',
+      'API, DB & contract schemas',
+      'Milestone roadmap & SLA',
+    ],
+    icon: <FileText className="w-4 h-4 sm:w-5 sm:h-5" />,
   },
   {
-    num: '03',
+    id: 'develop',
     name: 'Develop',
+    cadence: 'Build · Agile Sprints',
+    deliverableTitle: 'Production Code & Staging Builds',
     description:
-      'Agile sprints, test-driven smart contracts, clean code, and continuous integration.',
-    processingLabel: 'Compiling code & smart contracts...',
-    icon: <Code2 className="w-4 h-4" />,
+      'Test-driven engineering, audited smart contracts, weekly live demos, and continuous integration staging previews.',
+    highlights: [
+      'Weekly live staging builds',
+      'Unit & smart contract tests',
+      'Code reviews & optimization',
+    ],
+    icon: <Code2 className="w-4 h-4 sm:w-5 sm:h-5" />,
   },
   {
-    num: '04',
+    id: 'launch',
     name: 'Launch',
+    cadence: 'Ship · Zero-Downtime',
+    deliverableTitle: 'Live Production & Scale Support',
     description:
-      'Production deployment, security audits, stress testing, and ongoing scaling support.',
-    processingLabel: 'Deploying to live environment!',
-    icon: <Send className="w-4 h-4" />,
+      'Final security verification, cloud edge deployment, live telemetry monitoring, and ongoing engineering support as you grow.',
+    highlights: [
+      'Zero-downtime deployment',
+      'SSL & uptime monitoring',
+      'Post-launch scaling support',
+    ],
+    icon: <Rocket className="w-4 h-4 sm:w-5 sm:h-5" />,
   },
 ];
 
 export const Process: React.FC = () => {
-  const [activeStep, setActiveStep] = useState<number>(0);
-  const [isProcessing, setIsProcessing] = useState<boolean>(false);
-  const [isCelebrated, setIsCelebrated] = useState<boolean>(false);
-
-  const [segmentProgress, setSegmentProgress] = useState<
-    [number, number, number]
-  >([0, 0, 0]);
+  const [reachedStep, setReachedStep] = useState<number>(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? phases.length - 1
+      : 0
+  );
 
   const sectionRef = useRef<HTMLElement>(null);
-  const confettiCanvasRef = useRef<HTMLCanvasElement>(null);
-
-  // Prevent animation from running more than once
-  const hasStartedRef = useRef(false);
-
-  // Keep track of every timeout so they can all be cleaned up
-  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
-
-  const addTimer = (callback: () => void, delay: number) => {
-    const timer = setTimeout(callback, delay);
-    timersRef.current.push(timer);
-    return timer;
-  };
-
-  const clearAllTimers = () => {
-    timersRef.current.forEach(clearTimeout);
-    timersRef.current = [];
-  };
-
-  // --------------------------------------------------
-  // Confetti
-  // --------------------------------------------------
-
-  const fireConfetti = () => {
-    const canvas = confettiCanvasRef.current;
-
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-
-    if (!ctx) return;
-
-    canvas.width = canvas.parentElement?.clientWidth || 900;
-    canvas.height = canvas.parentElement?.clientHeight || 450;
-
-    const particles: Array<{
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      color: string;
-      size: number;
-      rotation: number;
-      vRot: number;
-      shape: 'rect' | 'circle';
-    }> = [];
-
-    const colors = [
-      '#8C2B32',
-      '#B83844',
-      '#10B981',
-      '#F59E0B',
-      '#3B82F6',
-      '#EC4899',
-      '#0F172A',
-    ];
-
-    const originX = canvas.width * 0.9;
-    const originY = 140;
-
-    for (let i = 0; i < 90; i++) {
-      const angle = Math.random() * Math.PI * 1.8 - Math.PI * 0.9;
-      const speed = Math.random() * 8 + 4;
-
-      particles.push({
-        x: originX,
-        y: originY,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 3,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        size: Math.random() * 7 + 4,
-        rotation: Math.random() * 360,
-        vRot: (Math.random() - 0.5) * 12,
-        shape: Math.random() > 0.4 ? 'rect' : 'circle',
-      });
-    }
-
-    let opacity = 1;
-
-    const render = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      particles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-
-        p.vy += 0.22;
-        p.vx *= 0.98;
-        p.rotation += p.vRot;
-
-        ctx.save();
-
-        ctx.translate(p.x, p.y);
-        ctx.rotate((p.rotation * Math.PI) / 180);
-        ctx.globalAlpha = Math.max(0, opacity);
-        ctx.fillStyle = p.color;
-
-        if (p.shape === 'rect') {
-          ctx.fillRect(
-            -p.size / 2,
-            -p.size / 2,
-            p.size,
-            p.size * 0.6
-          );
-        } else {
-          ctx.beginPath();
-          ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.restore();
-      });
-
-      opacity -= 0.009;
-
-      if (opacity > 0) {
-        requestAnimationFrame(render);
-      } else {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
-    };
-
-    render();
-  };
-
-  // --------------------------------------------------
-  // Process Animation
-  // --------------------------------------------------
-
-  const runSequence = () => {
-    // Safety guard — never allow it to start twice
-    if (hasStartedRef.current) return;
-
-    hasStartedRef.current = true;
-
-    clearAllTimers();
-
-    setIsCelebrated(false);
-    setIsProcessing(false);
-
-    setActiveStep(0);
-    setSegmentProgress([0, 0, 0]);
-
-    // -----------------------------------------------
-    // STEP 1 — Discuss
-    // -----------------------------------------------
-
-    addTimer(() => {
-      // Fill first connector
-      setSegmentProgress([100, 0, 0]);
-
-      // Wait for connector to reach Plan
-      addTimer(() => {
-        setActiveStep(1);
-        setIsProcessing(true);
-
-        // -------------------------------------------
-        // STEP 2 — Plan processing
-        // -------------------------------------------
-
-        addTimer(() => {
-          setIsProcessing(false);
-
-          // Fill second connector
-          setSegmentProgress([100, 100, 0]);
-
-          // Wait for connector to reach Develop
-          addTimer(() => {
-            setActiveStep(2);
-            setIsProcessing(true);
-
-            // ---------------------------------------
-            // STEP 3 — Develop processing
-            // ---------------------------------------
-
-            addTimer(() => {
-              setIsProcessing(false);
-
-              // Fill third connector
-              setSegmentProgress([100, 100, 100]);
-
-              // Wait for connector to reach Launch
-              addTimer(() => {
-                setActiveStep(3);
-                setIsProcessing(false);
-                setIsCelebrated(true);
-
-                fireConfetti();
-
-                // IMPORTANT:
-                // No runSequence() here.
-                // Animation ends permanently.
-              }, 800);
-            }, 1200);
-          }, 800);
-        }, 800);
-      }, 800);
-    }, 1200);
-  };
-
-  // --------------------------------------------------
-  // ScrollTrigger
-  // --------------------------------------------------
+  const headerRef = useRef<HTMLDivElement>(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const progressBeamRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   useEffect(() => {
     const section = sectionRef.current;
+    const timeline = timelineRef.current;
+    const beam = progressBeamRef.current;
+    if (!section || !timeline || !beam) return;
 
-    if (!section) return;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const trigger = ScrollTrigger.create({
-      trigger: section,
+    if (prefersReducedMotion) {
+      gsap.set(beam, { scaleY: 1 });
+      return;
+    }
 
-      // Start when the top of the section reaches
-      // roughly 75% down the viewport.
-      start: 'top 75%',
+    const ctx = gsap.context(() => {
+      if (headerRef.current) {
+        gsap.fromTo(
+          headerRef.current,
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 88%',
+              once: true,
+            },
+          }
+        );
+      }
 
-      // Critical:
-      // ScrollTrigger will only fire once.
-      once: true,
+      // Smoothly scrub the vertical progress beam as the user scrolls through the timeline
+      gsap.fromTo(
+        beam,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: timeline,
+            start: 'top 68%',
+            end: 'bottom 68%',
+            scrub: 0.45,
+          },
+        }
+      );
 
-      onEnter: () => {
-        runSequence();
-      },
-    });
+      // Reveal cards and update active milestone cleanly with scroll direction
+      itemRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        const card = el.querySelector('.process-milestone-card');
+        if (card) {
+          gsap.fromTo(
+            card,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.65,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 86%',
+                once: true,
+              },
+            }
+          );
+        }
+
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 68%',
+          end: 'bottom 68%',
+          onEnter: () => setReachedStep((prev) => Math.max(prev, idx)),
+          onEnterBack: () => setReachedStep(idx),
+          onLeaveBack: () => {
+            if (idx > 0) setReachedStep(idx - 1);
+          },
+        });
+      });
+    }, section);
+
+    const timer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 200);
 
     return () => {
-      trigger.kill();
-      clearAllTimers();
+      clearTimeout(timer);
+      ctx.revert();
     };
   }, []);
-
-  // --------------------------------------------------
-  // Render
-  // --------------------------------------------------
 
   return (
     <section
@@ -310,488 +194,213 @@ export const Process: React.FC = () => {
       className="py-12 sm:py-16 md:py-24 relative isolate bg-[#FBFBFB] overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-14">
+        <div
+          ref={headerRef}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-16"
+        >
           <div>
             <div className="font-subheading inline-flex items-center px-3 py-1 rounded-full bg-[#FDF2F4] border border-[#8C2B32]/20 text-[#8C2B32] text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-2.5 sm:mb-3">
               OUR PROCESS
             </div>
 
             <h2 className="font-heading text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
-              From Idea to Launch
+              From Idea to <span className="text-[#8C2B32]">Launch</span>
             </h2>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-            <p className="font-subheading text-xs sm:text-sm text-slate-600 max-w-sm leading-relaxed">
-              A simple, transparent and automated milestone process to bring
-              your ideas to life.
-            </p>
-          </div>
+          <p className="font-subheading text-xs sm:text-sm text-slate-600 max-w-sm leading-relaxed">
+            A transparent, milestone-driven workflow that moves with clarity from initial discovery to production scale.
+          </p>
         </div>
 
-        {/* Timeline */}
-        <div className="relative mt-4">
-
-          {/* Confetti */}
-          <canvas
-            ref={confettiCanvasRef}
-            className="absolute inset-0 w-full h-full pointer-events-none z-30"
-          />
-
-          {/* Pearl */}
-          <div className="absolute -top-10 -right-4 sm:-right-6 -z-10 pointer-events-none hidden md:block">
+        {/* Scroll-Driven Timeline (Left-aligned on mobile, Alternating Left/Right on desktop) */}
+        <div ref={timelineRef} className="relative max-w-5xl mx-auto">
+          {/* Decorative Pearl */}
+          <div className="absolute -top-10 -right-4 sm:-right-8 -z-10 pointer-events-none hidden md:block">
             <Pearl
-              size={72}
+              size={68}
               floatDelay={0.4}
               floatDuration={5.2}
               floatDistance={12}
             />
           </div>
 
-          {/* ---------------------------------------- */}
-          {/* Desktop */}
-          {/* ---------------------------------------- */}
+          {/* Vertical Spine Track */}
+          <div
+            aria-hidden="true"
+            className="absolute top-6 bottom-6 left-4 sm:left-5 lg:left-1/2 lg:-translate-x-1/2 w-[3px] bg-slate-200/90 rounded-full overflow-hidden z-0"
+          >
+            <div
+              ref={progressBeamRef}
+              className="w-full h-full origin-top bg-gradient-to-b from-[#8C2B32] via-[#B83844] to-[#8C2B32] rounded-full will-change-transform"
+              style={{ transform: 'scaleY(0)' }}
+            />
+          </div>
 
-          <div className="hidden lg:flex items-center justify-between w-full relative z-10">
-
-            {steps.map((step, idx) => {
-              const isActive = activeStep === idx;
-              const isPast = activeStep > idx;
-              const isCurrentProcessing = isActive && isProcessing;
-              const isStepCelebrated = idx === 3 && isCelebrated;
-
-              const connectorIndex = idx;
-              const isConnectorVisible = idx < 3;
-
-              const progressVal =
-                connectorIndex < 3
-                  ? segmentProgress[connectorIndex]
-                  : 0;
-
-              const isConnectorFilling =
-                progressVal > 0 && progressVal < 100;
-
-              const isConnectorFilled =
-                progressVal === 100;
+          {/* Milestones */}
+          <div className="space-y-6 sm:space-y-8 lg:space-y-12 relative z-10">
+            {phases.map((phase, idx) => {
+              const isLeftCard = idx % 2 === 0;
+              const isActive = reachedStep === idx;
+              const isCompleted = reachedStep > idx;
+              const isReached = reachedStep >= idx;
 
               return (
-                <React.Fragment key={step.num}>
-
-                  {/* Step Card */}
+                <div
+                  key={phase.id}
+                  ref={(el) => {
+                    itemRefs.current[idx] = el;
+                  }}
+                  className="relative pl-12 sm:pl-14 lg:pl-0 lg:grid lg:grid-cols-2 lg:gap-16 lg:items-center"
+                >
+                  {/* Center / Left Spine Node */}
                   <div
-                    onClick={() => {
-                      setActiveStep(idx);
-
-                      const newProg: [number, number, number] = [
-                        idx > 0 ? 100 : 0,
-                        idx > 1 ? 100 : 0,
-                        idx > 2 ? 100 : 0,
-                      ];
-
-                      setSegmentProgress(newProg);
-                    }}
-                    className={`cursor-pointer group flex flex-col items-center text-center p-4 rounded-xl bg-white transition-all duration-400 w-[205px] shrink-0 ${
-                      isStepCelebrated
-                        ? 'border-2 border-[#10B981] shadow-[0_12px_28px_rgba(16,185,129,0.18)] -translate-y-1.5'
-                        : isActive
-                        ? 'border-2 border-[#8C2B32] shadow-[0_12px_28px_rgba(140,43,50,0.14)] -translate-y-1.5'
-                        : isPast
-                        ? 'border-2 border-slate-300 shadow-2xs hover:border-[#8C2B32]/50'
-                        : 'border-2 border-slate-300 shadow-2xs opacity-80 hover:opacity-100'
+                    aria-hidden="true"
+                    className={`absolute left-4 sm:left-5 lg:left-1/2 top-7 lg:top-1/2 -translate-x-1/2 lg:-translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 flex items-center justify-center transition-all duration-400 ${
+                      isActive
+                        ? 'bg-[#8C2B32] border-white text-white ring-4 ring-[#8C2B32]/20 scale-110 shadow-[0_6px_18px_rgba(140,43,50,0.3)]'
+                        : isCompleted
+                        ? 'bg-[#8C2B32] border-white text-white shadow-sm'
+                        : 'bg-white border-slate-300 text-slate-400'
                     }`}
                   >
+                    {isCompleted ? (
+                      <Check className="w-4 h-4 stroke-[2.5]" />
+                    ) : (
+                      <span
+                        className={`w-2.5 h-2.5 rounded-full transition-colors duration-300 ${
+                          isActive ? 'bg-white' : 'bg-slate-300'
+                        }`}
+                      />
+                    )}
+                  </div>
 
-                    {/* Icon */}
-                    <div
-                      className={`w-11 h-11 rounded-xl flex items-center justify-center mb-3 transition-all duration-300 relative ${
-                        isStepCelebrated
-                          ? 'bg-[#10B981] text-white ring-4 ring-[#10B981]/25 scale-105'
-                          : isActive
-                          ? 'bg-[#8C2B32] text-white ring-4 ring-[#8C2B32]/25 scale-105 shadow-sm'
-                          : isPast
-                          ? 'bg-[#FDF2F4] border border-[#8C2B32]/30 text-[#8C2B32]'
-                          : 'bg-slate-50 border border-slate-200 text-slate-500'
+                  {/* Desktop Horizontal Connector Arm */}
+                  <div
+                    aria-hidden="true"
+                    className={`hidden lg:block absolute top-1/2 -translate-y-1/2 h-[2px] w-8 transition-colors duration-400 ${
+                      isLeftCard ? 'right-1/2 mr-4' : 'left-1/2 ml-4'
+                    } ${isReached ? 'bg-[#8C2B32]/65' : 'bg-slate-200'}`}
+                  />
+
+                  {/* Opposing Side Cadence Callout (Desktop Only) */}
+                  <div
+                    className={`hidden lg:flex flex-col justify-center ${
+                      isLeftCard
+                        ? 'lg:col-start-2 lg:items-start lg:pl-6'
+                        : 'lg:col-start-1 lg:row-start-1 lg:items-end lg:pr-6 text-right'
+                    }`}
+                  >
+                    <span
+                      className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all duration-400 ${
+                        isActive
+                          ? 'bg-[#FDF2F4] border-[#8C2B32]/30 text-[#8C2B32] shadow-xs'
+                          : isReached
+                          ? 'bg-white border-slate-200 text-[#0F172A]'
+                          : 'bg-white/60 border-slate-200/70 text-slate-400'
                       }`}
                     >
-                      {step.icon}
-
-                      {isCurrentProcessing && (
-                        <div className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-xs animate-spin">
-                          <Loader2 className="w-3 h-3" />
-                        </div>
-                      )}
-
-                      {isPast && !isActive && (
-                        <div className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#8C2B32] text-white flex items-center justify-center shadow-xs">
-                          <CheckCircle2 className="w-3 h-3" />
-                        </div>
-                      )}
-
-                      {isStepCelebrated && (
-                        <div className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-amber-400 text-amber-950 flex items-center justify-center shadow-md animate-bounce">
-                          <Sparkles className="w-3.5 h-3.5" />
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Number + Title */}
-                    <div className="flex items-center gap-1.5 mb-1.5">
                       <span
-                        className={`text-xs font-extrabold tracking-wider ${
-                          isStepCelebrated
-                            ? 'text-[#10B981]'
-                            : isActive
-                            ? 'text-[#8C2B32]'
-                            : 'text-slate-400'
+                        className={`w-1.5 h-1.5 rounded-full ${
+                          isActive ? 'bg-[#8C2B32]' : isCompleted ? 'bg-emerald-500' : 'bg-slate-300'
                         }`}
-                      >
-                        {step.num}
-                      </span>
-
-                      <h3
-                        className={`font-heading text-sm font-bold ${
-                          isStepCelebrated
-                            ? 'text-[#10B981]'
-                            : isActive
-                            ? 'text-[#8C2B32]'
-                            : 'text-[#0F172A]'
-                        }`}
-                      >
-                        {step.name}
-                      </h3>
-                    </div>
-
-                    {/* Description */}
-                    <p className="font-subheading text-[11px] text-slate-500 leading-snug max-w-[175px] mb-2.5">
-                      {step.description}
+                      />
+                      {phase.cadence}
+                    </span>
+                    <p
+                      className={`mt-2 text-xs font-semibold transition-colors duration-300 ${
+                        isReached ? 'text-slate-600' : 'text-slate-400'
+                      }`}
+                    >
+                      {phase.deliverableTitle}
                     </p>
-
-                    {/* Status */}
-                    <div className="mt-auto w-full pt-2 border-t border-slate-100 flex items-center justify-center min-h-[22px]">
-
-                      {isCurrentProcessing ? (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-600 animate-pulse">
-                          <Loader2 className="w-3 h-3 animate-spin" />
-                          <span>Processing...</span>
-                        </span>
-                      ) : isStepCelebrated ? (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#10B981]">
-                          <span>🎉 Launched!</span>
-                        </span>
-                      ) : isActive ? (
-                        <span className="text-[10px] font-bold text-[#8C2B32]">
-                          ● Active
-                        </span>
-                      ) : isPast ? (
-                        <span className="text-[10px] font-semibold text-emerald-600">
-                          ✓ Completed
-                        </span>
-                      ) : (
-                        <span className="text-[10px] font-medium text-slate-400">
-                          Upcoming
-                        </span>
-                      )}
-
-                    </div>
                   </div>
 
-                  {/* Connector */}
-                  {isConnectorVisible && (
-                    <div className="flex-1 px-2 flex items-center relative">
+                  {/* Milestone Card (Alternates Left/Right on Desktop, Same Side on Mobile) */}
+                  <div
+                    className={`process-milestone-card ${
+                      isLeftCard
+                        ? 'lg:col-start-1 lg:row-start-1 lg:pr-4'
+                        : 'lg:col-start-2 lg:pl-4'
+                    }`}
+                  >
+                    <div
+                      className={`group rounded-2xl sm:rounded-3xl bg-white border p-5 sm:p-6 transition-all duration-400 ${
+                        isActive
+                          ? 'border-[#8C2B32]/55 shadow-[0_18px_40px_rgba(140,43,50,0.12)] -translate-y-0.5'
+                          : isCompleted
+                          ? 'border-[#8C2B32]/25 shadow-[0_8px_24px_rgba(15,23,42,0.04)]'
+                          : 'border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.03)] hover:border-[#8C2B32]/35'
+                      }`}
+                    >
+                      {/* Card Header */}
+                      <div className="flex items-start justify-between gap-3 mb-3.5">
+                        <div className="flex items-center gap-3">
+                          <div
+                            className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 ${
+                              isActive
+                                ? 'bg-[#8C2B32] text-white shadow-[0_6px_16px_rgba(140,43,50,0.28)]'
+                                : isCompleted
+                                ? 'bg-[#FDF2F4] border border-[#8C2B32]/20 text-[#8C2B32]'
+                                : 'bg-slate-50 border border-slate-200 text-slate-500'
+                            }`}
+                          >
+                            {phase.icon}
+                          </div>
+                          <div>
+                            <h3
+                              className={`font-heading text-base sm:text-lg font-extrabold tracking-tight transition-colors duration-300 ${
+                                isActive ? 'text-[#8C2B32]' : 'text-[#0F172A]'
+                              }`}
+                            >
+                              {phase.name}
+                            </h3>
+                            <p className="text-[11px] font-semibold text-slate-400 lg:hidden">
+                              {phase.cadence}
+                            </p>
+                          </div>
+                        </div>
 
-                      <div className="w-full h-1 bg-slate-200 rounded-full relative overflow-hidden">
-
-                        <div
-                          className="h-full bg-gradient-to-r from-[#8C2B32] via-[#B83844] to-[#8C2B32] rounded-full transition-all duration-800 ease-out"
-                          style={{
-                            width: `${progressVal}%`,
-                          }}
-                        />
-
-                      </div>
-
-                      {/* Traveling Arrow */}
-                      <div
-                        className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 transition-all duration-800 ease-out z-20 pointer-events-none"
-                        style={{
-                          left: `${Math.min(
-                            Math.max(progressVal, 6),
-                            94
-                          )}%`,
-                          opacity:
-                            isConnectorFilling ||
-                            isConnectorFilled
-                              ? 1
-                              : 0.4,
-                        }}
-                      >
-                        <div
-                          className={`w-6 h-6 rounded-full flex items-center justify-center transition-all duration-300 ${
-                            isConnectorFilling
-                              ? 'bg-[#8C2B32] text-white shadow-[0_0_12px_rgba(140,43,50,0.8)] scale-110'
-                              : isConnectorFilled
-                              ? 'bg-[#8C2B32] text-white shadow-xs'
-                              : 'bg-slate-200 text-slate-400'
+                        <span
+                          className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors duration-300 ${
+                            isActive
+                              ? 'bg-[#FDF2F4] text-[#8C2B32]'
+                              : isCompleted
+                              ? 'bg-emerald-50 text-emerald-700'
+                              : 'bg-slate-100 text-slate-500'
                           }`}
                         >
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </div>
+                          {isActive ? 'In Focus' : isCompleted ? 'Completed' : 'Milestone'}
+                        </span>
                       </div>
 
+                      {/* Description */}
+                      <p className="font-subheading text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                        {phase.description}
+                      </p>
+
+                      {/* Deliverable Highlight Pills */}
+                      <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">
+                        {phase.highlights.map((highlight) => (
+                          <span
+                            key={highlight}
+                            className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors duration-300 ${
+                              isReached
+                                ? 'bg-[#FDF2F4]/80 border-[#8C2B32]/15 text-[#8C2B32]'
+                                : 'bg-slate-50 border-slate-200/80 text-slate-600'
+                            }`}
+                          >
+                            {highlight}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  )}
-                </React.Fragment>
+                  </div>
+                </div>
               );
             })}
-
           </div>
-
-          {/* ---------------------------------------- */}
-{/* Mobile / Tablet — Vertical Timeline */}
-{/* ---------------------------------------- */}
-
-<div className="lg:hidden relative z-10">
-
-  {steps.map((step, idx) => {
-    const isActive = activeStep === idx;
-    const isPast = activeStep > idx;
-    const isCurrentProcessing = isActive && isProcessing;
-    const isStepCelebrated = idx === 3 && isCelebrated;
-
-    /*
-     * Connector before the current card.
-     * Connector 0 = Discuss → Plan
-     * Connector 1 = Plan → Develop
-     * Connector 2 = Develop → Launch
-     */
-    const connectorProgress =
-      idx > 0 ? segmentProgress[idx - 1] : 0;
-
-    const isConnectorFilling =
-      connectorProgress > 0 && connectorProgress < 100;
-
-    const isConnectorFilled =
-      connectorProgress === 100;
-
-    return (
-      <React.Fragment key={step.num}>
-
-        {/* ------------------------------------ */}
-        {/* Connector BEFORE card */}
-        {/* ------------------------------------ */}
-
-        {idx > 0 && (
-          <div className="relative ml-[19px] h-14 sm:h-16">
-
-            {/* Background Track */}
-            <div className="absolute left-1/2 top-0 -translate-x-1/2 w-1 h-full bg-slate-200 rounded-full overflow-hidden">
-
-              {/* Progress */}
-              <div
-                className="w-full bg-gradient-to-b from-[#8C2B32] via-[#B83844] to-[#8C2B32] rounded-full transition-all duration-800 ease-out"
-                style={{
-                  height: `${connectorProgress}%`,
-                }}
-              />
-
-            </div>
-
-            {/* Traveling Arrow */}
-            <div
-              className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 transition-all duration-800 ease-out z-20 pointer-events-none"
-              style={{
-                top: `${Math.min(
-                  Math.max(connectorProgress, 8),
-                  92
-                )}%`,
-                opacity:
-                  isConnectorFilling || isConnectorFilled
-                    ? 1
-                    : 0.4,
-              }}
-            >
-
-              <div
-                className={`w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 ${
-                  isConnectorFilling
-                    ? 'bg-[#8C2B32] text-white shadow-[0_0_12px_rgba(140,43,50,0.8)] scale-110'
-                    : isConnectorFilled
-                    ? 'bg-[#8C2B32] text-white shadow-sm'
-                    : 'bg-slate-200 text-slate-400'
-                }`}
-              >
-                <ArrowRight className="w-3.5 h-3.5 rotate-90" />
-              </div>
-
-            </div>
-          </div>
-        )}
-
-        {/* ------------------------------------ */}
-        {/* Step Card */}
-        {/* ------------------------------------ */}
-
-        <div className="relative flex items-stretch">
-
-          {/* Timeline Node */}
-          <div className="relative w-10 shrink-0 flex justify-center">
-
-            <div
-              className={`absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full border-2 border-white z-10 transition-all duration-300 ${
-                isStepCelebrated
-                  ? 'bg-[#10B981] shadow-[0_0_0_4px_rgba(16,185,129,0.15)]'
-                  : isActive
-                  ? 'bg-[#8C2B32] shadow-[0_0_0_4px_rgba(140,43,50,0.15)]'
-                  : isPast
-                  ? 'bg-[#8C2B32]'
-                  : 'bg-slate-300'
-              }`}
-            />
-
-          </div>
-
-          {/* Card */}
-          <div
-            onClick={() => {
-              setActiveStep(idx);
-
-              const newProg: [number, number, number] = [
-                idx > 0 ? 100 : 0,
-                idx > 1 ? 100 : 0,
-                idx > 2 ? 100 : 0,
-              ];
-
-              setSegmentProgress(newProg);
-            }}
-            className={`flex-1 p-4 rounded-xl bg-white border-2 transition-all duration-300 cursor-pointer ${
-              isStepCelebrated
-                ? 'border-[#10B981] shadow-[0_8px_24px_rgba(16,185,129,0.12)]'
-                : isActive
-                ? 'border-[#8C2B32] shadow-[0_8px_24px_rgba(140,43,50,0.10)]'
-                : isPast
-                ? 'border-slate-300'
-                : 'border-slate-300'
-            }`}
-          >
-
-            {/* Card Header */}
-            <div className="flex items-center gap-3">
-
-              {/* Icon */}
-              <div
-                className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 ${
-                  isStepCelebrated
-                    ? 'bg-[#10B981] text-white ring-4 ring-[#10B981]/20'
-                    : isActive
-                    ? 'bg-[#8C2B32] text-white ring-4 ring-[#8C2B32]/15'
-                    : isPast
-                    ? 'bg-[#FDF2F4] text-[#8C2B32]'
-                    : 'bg-slate-50 border border-slate-200 text-slate-500'
-                }`}
-              >
-                {step.icon}
-
-                {isCurrentProcessing && (
-                  <div className="absolute" />
-                )}
-              </div>
-
-              {/* Number + Title */}
-              <div className="flex-1">
-
-                <div className="flex items-center gap-1.5">
-
-                  <span
-                    className={`text-xs font-extrabold tracking-wider ${
-                      isStepCelebrated
-                        ? 'text-[#10B981]'
-                        : isActive
-                        ? 'text-[#8C2B32]'
-                        : 'text-slate-400'
-                    }`}
-                  >
-                    {step.num}
-                  </span>
-
-                  <h3
-                    className={`font-heading text-sm font-bold ${
-                      isStepCelebrated
-                        ? 'text-[#10B981]'
-                        : isActive
-                        ? 'text-[#8C2B32]'
-                        : 'text-[#0F172A]'
-                    }`}
-                  >
-                    {step.name}
-                  </h3>
-
-                </div>
-
-                {/* Processing */}
-                {isCurrentProcessing && (
-                  <div className="mt-1 flex items-center gap-1 text-[10px] font-bold text-amber-600">
-                    <Loader2 className="w-3 h-3 animate-spin" />
-                    <span>Processing...</span>
-                  </div>
-                )}
-
-                {/* Completed */}
-                {isPast && !isActive && !isStepCelebrated && (
-                  <div className="mt-1 text-[10px] font-semibold text-emerald-600">
-                    ✓ Completed
-                  </div>
-                )}
-
-                {/* Launch */}
-                {isStepCelebrated && (
-                  <div className="mt-1 text-[10px] font-extrabold text-[#10B981]">
-                    🎉 Launched!
-                  </div>
-                )}
-
-              </div>
-
-              {/* Status Icon */}
-              <div className="shrink-0">
-
-                {isCurrentProcessing && (
-                  <div className="w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center animate-spin">
-                    <Loader2 className="w-3 h-3" />
-                  </div>
-                )}
-
-                {isPast && !isActive && !isStepCelebrated && (
-                  <div className="w-6 h-6 rounded-full bg-[#8C2B32] text-white flex items-center justify-center">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                  </div>
-                )}
-
-                {isStepCelebrated && (
-                  <div className="w-7 h-7 rounded-full bg-amber-400 text-amber-950 flex items-center justify-center shadow-md animate-bounce">
-                    <Sparkles className="w-3.5 h-3.5" />
-                  </div>
-                )}
-
-              </div>
-
-            </div>
-
-            {/* Description */}
-            <p className="font-subheading mt-3 text-[11px] sm:text-xs text-slate-500 leading-relaxed">
-              {step.description}
-            </p>
-
-          </div>
-
-        </div>
-
-      </React.Fragment>
-    );
-  })}
-
-</div>
         </div>
       </div>
 
@@ -800,9 +409,7 @@ export const Process: React.FC = () => {
         aria-hidden="true"
         className="absolute bottom-0 left-0 right-0 h-48 overflow-hidden pointer-events-none z-0 select-none"
       >
-
         <div className="absolute -bottom-8 left-[15%] w-[480px] h-[200px] bg-[#E8AAB5]/18 rounded-full blur-3xl" />
-
         <div className="absolute -bottom-12 right-[10%] w-[520px] h-[240px] bg-[#FFF2F4]/70 rounded-full blur-2xl" />
 
         <svg
@@ -815,7 +422,6 @@ export const Process: React.FC = () => {
             d="M0,80 C360,140 720,40 1080,110 C1260,145 1380,120 1440,90 L1440,200 L0,200 Z"
             fill="url(#processWaveGrad)"
           />
-
           <defs>
             <linearGradient
               id="processWaveGrad"
@@ -824,32 +430,15 @@ export const Process: React.FC = () => {
               x2="100%"
               y2="100%"
             >
-              <stop
-                offset="0%"
-                stopColor="#FFFFFF"
-                stopOpacity="0.8"
-              />
-              <stop
-                offset="40%"
-                stopColor="#FFF4F6"
-                stopOpacity="0.65"
-              />
-              <stop
-                offset="75%"
-                stopColor="#FDE3E8"
-                stopOpacity="0.5"
-              />
-              <stop
-                offset="100%"
-                stopColor="#F9CAD4"
-                stopOpacity="0.35"
-              />
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.8" />
+              <stop offset="40%" stopColor="#FFF4F6" stopOpacity="0.65" />
+              <stop offset="75%" stopColor="#FDE3E8" stopOpacity="0.5" />
+              <stop offset="100%" stopColor="#F9CAD4" stopOpacity="0.35" />
             </linearGradient>
           </defs>
         </svg>
 
         <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-b from-transparent to-[#FBFBFB]" />
-
       </div>
     </section>
   );
