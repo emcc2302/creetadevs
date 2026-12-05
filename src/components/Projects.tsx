@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -10,30 +10,39 @@ const projectsData = [
   {
     id: 'defi',
     title: 'DeFi Analytics Platform',
+    summary: 'Real-time multi-chain liquidity tracking, yield analytics, and protocol risk intelligence.',
+    highlight: 'Real-Time On-Chain',
     category: ['Blockchain', 'Web 3'],
     image: '/projects/defi-analytics.jpg',
   },
   {
     id: 'mlm',
     title: 'MLM Management System',
+    summary: 'Automated genealogy tree structures, instant commission calculations, and payout ledgers.',
+    highlight: 'Automated Payouts',
     category: ['Web App', 'MLM'],
     image: '/projects/mlm-management.jpg',
   },
   {
     id: 'ecommerce',
     title: 'E-commerce Store',
+    summary: 'High-conversion headless storefront with live inventory sync and frictionless checkout.',
+    highlight: 'Headless Storefront',
     category: ['E-commerce', 'Full Stack'],
     image: '/projects/ecommerce-store.jpg',
   },
   {
     id: 'realestate',
     title: 'Real Estate Marketplace',
+    summary: 'Location-first property discovery portal with smart filters, virtual tours, and agent CRM.',
+    highlight: 'Interactive Map Search',
     category: ['Real Estate', 'Web App'],
     image: '/projects/real-estate.jpg',
   },
 ];
 
 export const Projects: React.FC = () => {
+  const [activeId, setActiveId] = useState<string>(projectsData[0].id);
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -101,7 +110,6 @@ export const Projects: React.FC = () => {
       className="py-6 sm:py-12 md:py-16 bg-white relative"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Section Header */}
         <div
           ref={headerRef}
@@ -132,22 +140,25 @@ export const Projects: React.FC = () => {
           </div>
         </div>
 
-        {/* 4 Projects Grid in single 4-column row on desktop */}
+        {/* Smooth Expandable Accordion Deck */}
         <div
           ref={gridRef}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"
+          className="flex flex-col lg:flex-row gap-3.5 sm:gap-4 lg:h-[430px]"
         >
           {projectsData.map((project) => (
             <ProjectCard
               key={project.id}
               id={project.id}
               title={project.title}
+              summary={project.summary}
+              highlight={project.highlight}
               category={project.category}
               image={project.image}
+              isActive={activeId === project.id}
+              onActivate={() => setActiveId(project.id)}
             />
           ))}
         </div>
-
       </div>
     </section>
   );

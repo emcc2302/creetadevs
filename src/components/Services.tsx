@@ -19,7 +19,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface ServiceItem {
   id: string;
-  indexNumber: string;
   title: string;
   description: string;
   tags: string[];
@@ -31,7 +30,6 @@ interface ServiceItem {
 const servicesData: ServiceItem[] = [
   {
     id: 'dapp',
-    indexNumber: '01',
     title: 'DApp Development',
     description: 'Modern decentralized applications with intuitive UX, multi-wallet flows, and real-time on-chain sync.',
     tags: ['Web3 UX', 'Wallets', 'DeFi'],
@@ -41,7 +39,6 @@ const servicesData: ServiceItem[] = [
   },
   {
     id: 'blockchain',
-    indexNumber: '02',
     title: 'Blockchain Development',
     description: 'Secure and scalable blockchain solutions.',
     tags: ['L1 / L2', 'Infra'],
@@ -50,7 +47,6 @@ const servicesData: ServiceItem[] = [
   },
   {
     id: 'solidity',
-    indexNumber: '03',
     title: 'Solidity Smart Contracts',
     description: 'Reliable contracts built for real-world use.',
     tags: ['EVM', 'Audited'],
@@ -59,7 +55,6 @@ const servicesData: ServiceItem[] = [
   },
   {
     id: 'mlm',
-    indexNumber: '04',
     title: 'MLM Platforms',
     description: 'Scalable referral and network management systems.',
     tags: ['Tree Engine', 'Payouts'],
@@ -68,7 +63,6 @@ const servicesData: ServiceItem[] = [
   },
   {
     id: 'ecommerce',
-    indexNumber: '05',
     title: 'E-commerce Solutions',
     description: 'Fast, scalable online stores built for growth.',
     tags: ['Headless', 'Checkout'],
@@ -77,7 +71,6 @@ const servicesData: ServiceItem[] = [
   },
   {
     id: 'fullstack',
-    indexNumber: '06',
     title: 'Full Stack Development',
     description: 'Complete web applications from high-converting frontends to resilient cloud backends.',
     tags: ['React + TS', 'Node APIs', 'Cloud'],
@@ -87,7 +80,6 @@ const servicesData: ServiceItem[] = [
   },
   {
     id: 'realestate',
-    indexNumber: '07',
     title: 'Real Estate Platforms',
     description: 'Modern property discovery, agent workflows, and real estate management platforms.',
     tags: ['Listings', 'CRM', 'Portals'],
@@ -97,7 +89,6 @@ const servicesData: ServiceItem[] = [
   },
   {
     id: 'custom-software',
-    indexNumber: '08',
     title: 'Custom Software',
     description: 'Bespoke software architecture and automation engineered around your unique workflow.',
     tags: ['Enterprise', 'Automation', 'APIs'],
@@ -223,7 +214,6 @@ export const Services: React.FC = () => {
             <ServiceCard
               key={service.id}
               id={service.id}
-              indexNumber={service.indexNumber}
               title={service.title}
               description={service.description}
               tags={service.tags}

@@ -5,7 +5,6 @@ export type ServiceCardVariant = 'dark' | 'blush' | 'light';
 
 interface ServiceCardProps {
   id: string;
-  indexNumber: string;
   title: string;
   description: string;
   tags: string[];
@@ -15,7 +14,6 @@ interface ServiceCardProps {
 }
 
 export const ServiceCard: React.FC<ServiceCardProps> = ({
-  indexNumber,
   title,
   description,
   tags,
@@ -108,20 +106,13 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
           }`}
         />
 
-        {/* Card Header: Icon & Index */}
+        {/* Card Header: Icon */}
         <div className="relative z-10 flex items-start justify-between gap-3 mb-4">
           <div
             className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl border flex items-center justify-center transition-all duration-300 [&>svg]:w-5 [&>svg]:h-5 sm:[&>svg]:w-5.5 sm:[&>svg]:h-5.5 shadow-2xs ${iconBoxClasses}`}
           >
             {icon}
           </div>
-          <span
-            className={`font-mono text-xs font-bold tracking-wider ${
-              isDark ? 'text-rose-300/80' : 'text-[#8C2B32]/65'
-            }`}
-          >
-            {indexNumber}
-          </span>
         </div>
 
         {/* Card Body: Title, Description & Tags */}
