@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://creetadevs.com/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://creetadevs.com/3d-logo.png</image:loc>
+      <image:title>Creetadevs — Software Development &amp; Technology Services</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://creetadevs.com/projects/defi-analytics.jpg</image:loc>
+      <image:title>DeFi Analytics Platform — Blockchain &amp; Web3 Project</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://creetadevs.com/projects/mlm-management.jpg</image:loc>
+      <image:title>MLM Management System — Web App Project</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://creetadevs.com/projects/ecommerce-store.jpg</image:loc>
+      <image:title>E-commerce Store — Full Stack Project</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://creetadevs.com/projects/real-estate.jpg</image:loc>
+      <image:title>Real Estate Marketplace — Web App Project</image:title>
+    </image:image>
+  </url>
+</urlset>
