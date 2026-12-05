@@ -122,6 +122,44 @@ body {
     inset 0 2px 3px 0 rgba(255, 255, 255, 1);
 }
 
+/* Service Bento Card Curved Corner Notch Dock */
+.service-notch-dock {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 58px;
+  height: 58px;
+  background: #FBFBFB;
+  border-top-left-radius: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0 0 8px;
+  z-index: 20;
+}
+
+.service-notch-dock::before {
+  content: '';
+  position: absolute;
+  top: -18px;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(circle at 0 0, transparent 18px, #FBFBFB 18.5px);
+  pointer-events: none;
+}
+
+.service-notch-dock::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -18px;
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(circle at 0 0, transparent 18px, #FBFBFB 18.5px);
+  pointer-events: none;
+}
+
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

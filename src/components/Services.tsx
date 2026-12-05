@@ -12,58 +12,97 @@ import {
 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ServiceCard } from './ServiceCard';
+import { ServiceCard, type ServiceCardVariant } from './ServiceCard';
 import { Pearl } from './Pearl';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const servicesData = [
+interface ServiceItem {
+  id: string;
+  indexNumber: string;
+  title: string;
+  description: string;
+  tags: string[];
+  variant: ServiceCardVariant;
+  spanClass?: string;
+  icon: React.ReactNode;
+}
+
+const servicesData: ServiceItem[] = [
+  {
+    id: 'dapp',
+    indexNumber: '01',
+    title: 'DApp Development',
+    description: 'Modern decentralized applications with intuitive UX, multi-wallet flows, and real-time on-chain sync.',
+    tags: ['Web3 UX', 'Wallets', 'DeFi'],
+    variant: 'dark',
+    spanClass: 'lg:col-span-2',
+    icon: <Share2 className="w-6 h-6 stroke-[1.75]" />,
+  },
   {
     id: 'blockchain',
+    indexNumber: '02',
     title: 'Blockchain Development',
     description: 'Secure and scalable blockchain solutions.',
+    tags: ['L1 / L2', 'Infra'],
+    variant: 'light',
     icon: <Box className="w-6 h-6 stroke-[1.75]" />,
   },
   {
     id: 'solidity',
+    indexNumber: '03',
     title: 'Solidity Smart Contracts',
     description: 'Reliable contracts built for real-world use.',
+    tags: ['EVM', 'Audited'],
+    variant: 'light',
     icon: <FileCode2 className="w-6 h-6 stroke-[1.75]" />,
   },
   {
     id: 'mlm',
+    indexNumber: '04',
     title: 'MLM Platforms',
     description: 'Scalable referral and network management systems.',
+    tags: ['Tree Engine', 'Payouts'],
+    variant: 'light',
     icon: <Users2 className="w-6 h-6 stroke-[1.75]" />,
   },
   {
-    id: 'dapp',
-    title: 'DApp Development',
-    description: 'Modern decentralized applications with intuitive UX.',
-    icon: <Share2 className="w-6 h-6 stroke-[1.75]" />,
-  },
-  {
-    id: 'fullstack',
-    title: 'Full Stack Development',
-    description: 'Complete web applications from frontend to backend.',
-    icon: <Code2 className="w-6 h-6 stroke-[1.75]" />,
-  },
-  {
     id: 'ecommerce',
+    indexNumber: '05',
     title: 'E-commerce Solutions',
     description: 'Fast, scalable online stores built for growth.',
+    tags: ['Headless', 'Checkout'],
+    variant: 'light',
     icon: <ShoppingCart className="w-6 h-6 stroke-[1.75]" />,
   },
   {
+    id: 'fullstack',
+    indexNumber: '06',
+    title: 'Full Stack Development',
+    description: 'Complete web applications from high-converting frontends to resilient cloud backends.',
+    tags: ['React + TS', 'Node APIs', 'Cloud'],
+    variant: 'blush',
+    spanClass: 'lg:col-span-2',
+    icon: <Code2 className="w-6 h-6 stroke-[1.75]" />,
+  },
+  {
     id: 'realestate',
+    indexNumber: '07',
     title: 'Real Estate Platforms',
-    description: 'Modern property and real estate management platforms.',
+    description: 'Modern property discovery, agent workflows, and real estate management platforms.',
+    tags: ['Listings', 'CRM', 'Portals'],
+    variant: 'light',
+    spanClass: 'lg:col-span-2',
     icon: <Home className="w-6 h-6 stroke-[1.75]" />,
   },
   {
     id: 'custom-software',
+    indexNumber: '08',
     title: 'Custom Software',
-    description: 'Bespoke software architecture tailored to your unique workflow.',
+    description: 'Bespoke software architecture and automation engineered around your unique workflow.',
+    tags: ['Enterprise', 'Automation', 'APIs'],
+    variant: 'light',
+    spanClass: 'lg:col-span-2',
     icon: <Cpu className="w-6 h-6 stroke-[1.75]" />,
   },
 ];
@@ -175,18 +214,22 @@ export const Services: React.FC = () => {
           </div>
         </div>
 
-        {/* 8 Services Grid */}
+        {/* 8 Services Bento Grid */}
         <div
           ref={gridRef}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"
         >
           {servicesData.map((service) => (
             <ServiceCard
               key={service.id}
               id={service.id}
+              indexNumber={service.indexNumber}
               title={service.title}
               description={service.description}
+              tags={service.tags}
               icon={service.icon}
+              variant={service.variant}
+              spanClass={service.spanClass}
             />
           ))}
         </div>
