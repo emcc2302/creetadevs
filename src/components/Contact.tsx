@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Mail, MapPin, Sparkles } from 'lucide-react';
+import { MailIcon, MapPinIcon } from './BrandIcons';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ContactForm } from './ContactForm';
@@ -82,8 +82,8 @@ export const Contact: React.FC = () => {
             className="lg:col-span-5 flex flex-col items-start"
           >
             {/* Eyebrow */}
-            <div className="font-subheading inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF2F4] border border-[#8C2B32]/15 text-[#8C2B32] text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3 sm:mb-4">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="font-subheading inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDF2F4] border border-[#8C2B32]/15 text-[#8C2B32] text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3 sm:mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#8C2B32]" />
               <span>LET’S WORK TOGETHER</span>
             </div>
 
@@ -106,7 +106,7 @@ export const Contact: React.FC = () => {
                 className="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-[#8C2B32]/40 shadow-2xs hover:shadow-sm transition-all group"
               >
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#8C2B32] text-white flex items-center justify-center shrink-0 shadow-xs [&>svg]:w-4.5 [&>svg]:h-4.5 sm:[&>svg]:w-5 sm:[&>svg]:h-5">
-                  <Mail className="w-5 h-5" />
+                  <MailIcon className="w-5 h-5" />
                 </div>
                 <div>
                   <span className="text-sm sm:text-base font-bold text-[#0F172A] group-hover:text-[#8C2B32] transition-colors">
@@ -143,7 +143,7 @@ export const Contact: React.FC = () => {
               {/* Location Card */}
               <div className="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#8C2B32] text-white flex items-center justify-center shrink-0 shadow-xs [&>svg]:w-4.5 [&>svg]:h-4.5 sm:[&>svg]:w-5 sm:[&>svg]:h-5">
-                  <MapPin className="w-5 h-5" />
+                  <MapPinIcon className="w-5 h-5" />
                 </div>
                 <div>
                   <h4 className="font-sans text-sm sm:text-base font-bold text-[#0F172A]">

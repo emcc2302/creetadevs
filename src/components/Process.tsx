@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  MessageSquare,
-  FileText,
-  Code2,
-  Rocket,
-  Check,
-} from 'lucide-react';
+  CheckIcon,
+  DevelopIcon,
+  DiscussIcon,
+  LaunchIcon,
+  PlanIcon,
+} from './BrandIcons';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Pearl } from './Pearl';
@@ -35,7 +35,7 @@ const phases: ProcessPhase[] = [
       'User flows & feature scope',
       'Tech & chain architecture fit',
     ],
-    icon: <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5" />,
+    icon: <DiscussIcon className="w-4 h-4 sm:w-5 sm:h-5" />,
   },
   {
     id: 'plan',
@@ -49,7 +49,7 @@ const phases: ProcessPhase[] = [
       'API, DB & contract schemas',
       'Milestone roadmap & SLA',
     ],
-    icon: <FileText className="w-4 h-4 sm:w-5 sm:h-5" />,
+    icon: <PlanIcon className="w-4 h-4 sm:w-5 sm:h-5" />,
   },
   {
     id: 'develop',
@@ -63,7 +63,7 @@ const phases: ProcessPhase[] = [
       'Unit & smart contract tests',
       'Code reviews & optimization',
     ],
-    icon: <Code2 className="w-4 h-4 sm:w-5 sm:h-5" />,
+    icon: <DevelopIcon className="w-4 h-4 sm:w-5 sm:h-5" />,
   },
   {
     id: 'launch',
@@ -77,7 +77,7 @@ const phases: ProcessPhase[] = [
       'SSL & uptime monitoring',
       'Post-launch scaling support',
     ],
-    icon: <Rocket className="w-4 h-4 sm:w-5 sm:h-5" />,
+    icon: <LaunchIcon className="w-4 h-4 sm:w-5 sm:h-5" />,
   },
 ];
 
@@ -266,7 +266,7 @@ export const Process: React.FC = () => {
                     }`}
                   >
                     {isCompleted ? (
-                      <Check className="w-4 h-4 stroke-[2.5]" />
+                      <CheckIcon className="w-4 h-4" />
                     ) : (
                       <span
                         className={`w-2.5 h-2.5 rounded-full transition-colors duration-300 ${

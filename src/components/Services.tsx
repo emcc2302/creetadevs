@@ -1,15 +1,15 @@
 import React, { useEffect, useRef } from 'react';
-import { 
-  Box, 
-  FileCode2, 
-  Users2, 
-  Share2, 
-  Code2, 
-  ShoppingCart, 
-  Home, 
-  Cpu,
-  ArrowRight 
-} from 'lucide-react';
+import {
+  ArrowRightIcon,
+  BlockchainIcon,
+  CustomSoftwareIcon,
+  DAppIcon,
+  EcommerceIcon,
+  FullStackIcon,
+  MlmIcon,
+  RealEstateIcon,
+  SolidityIcon,
+} from './BrandIcons';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ServiceCard, type ServiceCardVariant } from './ServiceCard';
@@ -35,7 +35,7 @@ const servicesData: ServiceItem[] = [
     tags: ['Web3 UX', 'Wallets', 'DeFi'],
     variant: 'dark',
     spanClass: 'lg:col-span-2',
-    icon: <Share2 className="w-6 h-6 stroke-[1.75]" />,
+    icon: <DAppIcon className="w-6 h-6" />,
   },
   {
     id: 'blockchain',
@@ -43,7 +43,7 @@ const servicesData: ServiceItem[] = [
     description: 'Secure and scalable blockchain solutions.',
     tags: ['L1 / L2', 'Infra'],
     variant: 'light',
-    icon: <Box className="w-6 h-6 stroke-[1.75]" />,
+    icon: <BlockchainIcon className="w-6 h-6" />,
   },
   {
     id: 'solidity',
@@ -51,7 +51,7 @@ const servicesData: ServiceItem[] = [
     description: 'Reliable contracts built for real-world use.',
     tags: ['EVM', 'Audited'],
     variant: 'light',
-    icon: <FileCode2 className="w-6 h-6 stroke-[1.75]" />,
+    icon: <SolidityIcon className="w-6 h-6" />,
   },
   {
     id: 'mlm',
@@ -59,7 +59,7 @@ const servicesData: ServiceItem[] = [
     description: 'Scalable referral and network management systems.',
     tags: ['Tree Engine', 'Payouts'],
     variant: 'light',
-    icon: <Users2 className="w-6 h-6 stroke-[1.75]" />,
+    icon: <MlmIcon className="w-6 h-6" />,
   },
   {
     id: 'ecommerce',
@@ -67,7 +67,7 @@ const servicesData: ServiceItem[] = [
     description: 'Fast, scalable online stores built for growth.',
     tags: ['Headless', 'Checkout'],
     variant: 'light',
-    icon: <ShoppingCart className="w-6 h-6 stroke-[1.75]" />,
+    icon: <EcommerceIcon className="w-6 h-6" />,
   },
   {
     id: 'fullstack',
@@ -76,7 +76,7 @@ const servicesData: ServiceItem[] = [
     tags: ['React + TS', 'Node APIs', 'Cloud'],
     variant: 'blush',
     spanClass: 'lg:col-span-2',
-    icon: <Code2 className="w-6 h-6 stroke-[1.75]" />,
+    icon: <FullStackIcon className="w-6 h-6" />,
   },
   {
     id: 'realestate',
@@ -85,7 +85,7 @@ const servicesData: ServiceItem[] = [
     tags: ['Listings', 'CRM', 'Portals'],
     variant: 'light',
     spanClass: 'lg:col-span-2',
-    icon: <Home className="w-6 h-6 stroke-[1.75]" />,
+    icon: <RealEstateIcon className="w-6 h-6" />,
   },
   {
     id: 'custom-software',
@@ -94,7 +94,7 @@ const servicesData: ServiceItem[] = [
     tags: ['Enterprise', 'Automation', 'APIs'],
     variant: 'light',
     spanClass: 'lg:col-span-2',
-    icon: <Cpu className="w-6 h-6 stroke-[1.75]" />,
+    icon: <CustomSoftwareIcon className="w-6 h-6" />,
   },
 ];
 
@@ -200,7 +200,7 @@ export const Services: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs font-semibold text-[#0F172A] bg-white border border-slate-200 hover:border-[#8C2B32]/30 hover:text-[#8C2B32] transition-colors whitespace-nowrap shadow-2xs self-start sm:self-auto"
             >
               <span>View All Services</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRightIcon className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>

@@ -1,14 +1,13 @@
 import React, { useEffect, useRef } from 'react';
-import { 
-  Gem, 
-  Clock, 
-  Users, 
-  ArrowRight,
-  TrendingUp,
-  Target,
-  Lightbulb,
-  Sparkles
-} from 'lucide-react';
+import {
+  ArrowRightIcon,
+  DeliveryIcon,
+  PartnershipIcon,
+  PrecisionTargetIcon,
+  ProductMindsetIcon,
+  QualityIcon,
+  ScalabilityIcon,
+} from './BrandIcons';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -163,7 +162,7 @@ export const WhyCreetadevs: React.FC = () => {
                 className="absolute top-[-2%] right-[0%] sm:top-[-4%] sm:right-[-3%] bg-white/90 backdrop-blur-md p-2 sm:p-3 rounded-xl sm:rounded-2xl shadow-lg border border-slate-200/80 flex items-center gap-2 sm:gap-2.5 z-10"
               >
                 <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-[#FDF2F4] text-[#8C2B32] flex items-center justify-center [&>svg]:w-3.5 [&>svg]:h-3.5 sm:[&>svg]:w-4 sm:[&>svg]:h-4">
-                  <Target className="w-4 h-4" />
+                  <PrecisionTargetIcon className="w-4 h-4" />
                 </div>
                 <div>
                   <div className="text-[10px] sm:text-[11px] font-bold text-[#0F172A]">Precision Delivery</div>
@@ -177,7 +176,7 @@ export const WhyCreetadevs: React.FC = () => {
                 className="absolute bottom-[20%] right-[-3%] sm:right-[-5%] bg-white/90 backdrop-blur-md p-2 sm:p-3 rounded-xl sm:rounded-2xl shadow-lg border border-slate-200/80 flex items-center gap-2 sm:gap-2.5 z-10 hidden sm:flex"
               >
                 <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                  <TrendingUp className="w-4 h-4" />
+                  <ScalabilityIcon className="w-4 h-4" />
                 </div>
                 <div>
                   <div className="text-[11px] font-bold text-[#0F172A]">+185% Scalability</div>
@@ -191,7 +190,7 @@ export const WhyCreetadevs: React.FC = () => {
                 className="absolute bottom-[-2%] left-[4%] sm:bottom-[-3%] sm:left-[10%] bg-white/90 backdrop-blur-md p-2 sm:p-2.5 rounded-xl sm:rounded-2xl shadow-lg border border-slate-200/80 flex items-center gap-1.5 sm:gap-2 z-10"
               >
                 <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg sm:rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center [&>svg]:w-3 [&>svg]:h-3 sm:[&>svg]:w-3.5 sm:[&>svg]:h-3.5">
-                  <Lightbulb className="w-3.5 h-3.5" />
+                  <ProductMindsetIcon className="w-3.5 h-3.5" />
                 </div>
                 <span className="text-[9px] sm:text-[10px] font-bold text-[#0F172A]">Product Mindset</span>
               </div>
@@ -204,8 +203,8 @@ export const WhyCreetadevs: React.FC = () => {
             className="lg:col-span-6 flex flex-col items-start lg:order-2 order-1"
           >
             {/* Eyebrow */}
-            <div className="font-subheading inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF2F4] border border-[#8C2B32]/15 text-[#8C2B32] text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3 sm:mb-4">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="font-subheading inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDF2F4] border border-[#8C2B32]/15 text-[#8C2B32] text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3 sm:mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#8C2B32]" />
               <span>ABOUT CREETADEVS</span>
             </div>
 
@@ -223,10 +222,10 @@ export const WhyCreetadevs: React.FC = () => {
             {/* Three Benefits Row */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-6 w-full mb-6 sm:mb-10">
               {/* Benefit 1 */}
-              <div className="group p-3.5 sm:p-5 rounded-2xl bg-white border-2 border-slate-300 hover:border-[#8C2B32]/70 shadow-[0_4px_16px_rgba(15,23,42,0.04)] hover:shadow-[0_12px_24px_rgba(140,43,50,0.1)] hover:-translate-y-1 transition-all duration-300">
-                <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#FDF2F4] border border-[#8C2B32]/20 text-[#8C2B32] flex items-center justify-center mb-2.5 sm:mb-3 group-hover:scale-105 group-hover:bg-[#8C2B32] group-hover:text-white transition-all duration-300 [&>svg]:w-4 [&>svg]:h-4 sm:[&>svg]:w-5 sm:[&>svg]:h-5">
-                  <Gem className="w-5 h-5" />
-                </div>
+              <div className="group p-3.5 sm:p-5 rounded-2xl bg-white border-1 border-slate-300 hover:border-[#8C2B32]/70 shadow-[0_4px_16px_rgba(15,23,42,0.04)] hover:shadow-[0_12px_24px_rgba(140,43,50,0.1)] hover:-translate-y-1 transition-all duration-300">
+                {/* <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#FDF2F4] border border-[#8C2B32]/20 text-[#8C2B32] flex items-center justify-center mb-2.5 sm:mb-3 group-hover:scale-105 group-hover:bg-[#8C2B32] group-hover:text-white transition-all duration-300 [&>svg]:w-4 [&>svg]:h-4 sm:[&>svg]:w-5 sm:[&>svg]:h-5">
+                  <QualityIcon className="w-5 h-5" />
+                </div> */}
                 <h4 className="font-heading text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#8C2B32] transition-colors mb-1">Quality Focused</h4>
                 <p className="font-subheading text-[11px] sm:text-xs text-slate-500 group-hover:text-slate-600 leading-relaxed transition-colors">
                   Clean, production-ready code built to enterprise audit standards.
@@ -234,10 +233,10 @@ export const WhyCreetadevs: React.FC = () => {
               </div>
 
               {/* Benefit 2 */}
-              <div className="group p-3.5 sm:p-5 rounded-2xl bg-white border-2 border-slate-300 hover:border-[#8C2B32]/70 shadow-[0_4px_16px_rgba(15,23,42,0.04)] hover:shadow-[0_12px_24px_rgba(140,43,50,0.1)] hover:-translate-y-1 transition-all duration-300">
-                <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#FDF2F4] border border-[#8C2B32]/20 text-[#8C2B32] flex items-center justify-center mb-2.5 sm:mb-3 group-hover:scale-105 group-hover:bg-[#8C2B32] group-hover:text-white transition-all duration-300 [&>svg]:w-4 [&>svg]:h-4 sm:[&>svg]:w-5 sm:[&>svg]:h-5">
-                  <Clock className="w-5 h-5" />
-                </div>
+              <div className="group p-3.5 sm:p-5 rounded-2xl bg-white border-1 border-slate-300 hover:border-[#8C2B32]/70 shadow-[0_4px_16px_rgba(15,23,42,0.04)] hover:shadow-[0_12px_24px_rgba(140,43,50,0.1)] hover:-translate-y-1 transition-all duration-300">
+                {/* <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#FDF2F4] border border-[#8C2B32]/20 text-[#8C2B32] flex items-center justify-center mb-2.5 sm:mb-3 group-hover:scale-105 group-hover:bg-[#8C2B32] group-hover:text-white transition-all duration-300 [&>svg]:w-4 [&>svg]:h-4 sm:[&>svg]:w-5 sm:[&>svg]:h-5">
+                  <DeliveryIcon className="w-5 h-5" />
+                </div> */}
                 <h4 className="font-heading text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#8C2B32] transition-colors mb-1">On-Time Delivery</h4>
                 <p className="font-subheading text-[11px] sm:text-xs text-slate-500 group-hover:text-slate-600 leading-relaxed transition-colors">
                   Clear sprint milestones, transparent progress, and strict deadlines.
@@ -245,10 +244,10 @@ export const WhyCreetadevs: React.FC = () => {
               </div>
 
               {/* Benefit 3 */}
-              <div className="group p-3.5 sm:p-5 rounded-2xl bg-white border-2 border-slate-300 hover:border-[#8C2B32]/70 shadow-[0_4px_16px_rgba(15,23,42,0.04)] hover:shadow-[0_12px_24px_rgba(140,43,50,0.1)] hover:-translate-y-1 transition-all duration-300">
-                <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#FDF2F4] border border-[#8C2B32]/20 text-[#8C2B32] flex items-center justify-center mb-2.5 sm:mb-3 group-hover:scale-105 group-hover:bg-[#8C2B32] group-hover:text-white transition-all duration-300 [&>svg]:w-4 [&>svg]:h-4 sm:[&>svg]:w-5 sm:[&>svg]:h-5">
-                  <Users className="w-5 h-5" />
-                </div>
+              <div className="group p-3.5 sm:p-5 rounded-2xl bg-white border-1 border-slate-300 hover:border-[#8C2B32]/70 shadow-[0_4px_16px_rgba(15,23,42,0.04)] hover:shadow-[0_12px_24px_rgba(140,43,50,0.1)] hover:-translate-y-1 transition-all duration-300">
+                {/* <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#FDF2F4] border border-[#8C2B32]/20 text-[#8C2B32] flex items-center justify-center mb-2.5 sm:mb-3 group-hover:scale-105 group-hover:bg-[#8C2B32] group-hover:text-white transition-all duration-300 [&>svg]:w-4 [&>svg]:h-4 sm:[&>svg]:w-5 sm:[&>svg]:h-5">
+                  <PartnershipIcon className="w-5 h-5" />
+                </div> */}
                 <h4 className="font-heading text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#8C2B32] transition-colors mb-1">Long Term Partnership</h4>
                 <p className="font-subheading text-[11px] sm:text-xs text-slate-500 group-hover:text-slate-600 leading-relaxed transition-colors">
                   Post-launch support and ongoing architectural scaling.
@@ -262,7 +261,7 @@ export const WhyCreetadevs: React.FC = () => {
               className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-7 sm:py-3.5 rounded-full text-xs sm:text-base font-semibold text-white bg-[#8C2B32] hover:bg-[#731F25] active:scale-95 shadow-[0_8px_24px_rgba(140,43,50,0.25)] hover:shadow-[0_12px_28px_rgba(140,43,50,0.35)] transition-all duration-300 group"
             >
               <span>Let’s Build Together</span>
-              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <ArrowRightIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
 
           </div>

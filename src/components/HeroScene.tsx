@@ -1,13 +1,13 @@
 import React, { useState, useRef } from "react";
 import {
-  Box,
-  FileCode2,
-  GitFork,
-  Users2,
-  Code2,
-  ShoppingCart,
-  Home,
-} from "lucide-react";
+  BlockchainIcon,
+  EcommerceIcon,
+  FullStackIcon,
+  MlmIcon,
+  ProtocolForkIcon,
+  RealEstateIcon,
+  SolidityIcon,
+} from "./BrandIcons";
 import { Pearl } from "./Pearl";
 
 interface TechCard {
@@ -26,7 +26,7 @@ const techCards: TechCard[] = [
   {
     id: "blockchain",
     name: "Blockchain",
-    icon: <Box className="w-7 h-7 sm:w-9 sm:h-9 text-[#8C2B32] stroke-[2]" />,
+    icon: <BlockchainIcon className="w-7 h-7 sm:w-9 sm:h-9 text-[#8C2B32]" />,
     positionClass: "top-[0%] left-[50%] -translate-x-1/2",
     floatDuration: 3.8,
     floatDelay: 0,
@@ -38,7 +38,7 @@ const techCards: TechCard[] = [
     id: "solidity-left",
     name: "Solidity",
     icon: (
-      <FileCode2 className="w-7 h-7 sm:w-9 sm:h-9 text-[#8C2B32] stroke-[2]" />
+      <SolidityIcon className="w-7 h-7 sm:w-9 sm:h-9 text-[#8C2B32]" />
     ),
     positionClass: "top-[16%] left-[2%] sm:left-[5%]",
     floatDuration: 4.4,
@@ -51,7 +51,7 @@ const techCards: TechCard[] = [
     id: "solidity-right",
     name: "Solidity",
     icon: (
-      <GitFork className="w-7 h-7 sm:w-9 sm:h-9 text-[#8C2B32] stroke-[2]" />
+      <ProtocolForkIcon className="w-7 h-7 sm:w-9 sm:h-9 text-[#8C2B32]" />
     ),
     positionClass: "top-[14%] right-[2%] sm:right-[5%]",
     floatDuration: 4.0,
@@ -64,7 +64,7 @@ const techCards: TechCard[] = [
     id: "mlm",
     name: "MLM",
     icon: (
-      <Users2 className="w-7 h-7 sm:w-9 sm:h-9 text-[#8C2B32] stroke-[2]" />
+      <MlmIcon className="w-7 h-7 sm:w-9 sm:h-9 text-[#8C2B32]" />
     ),
     positionClass: "top-[49%] left-[-2%] sm:left-[1%]",
     floatDuration: 4.8,
@@ -77,7 +77,7 @@ const techCards: TechCard[] = [
     id: "ecommerce",
     name: "E-commerce",
     icon: (
-      <ShoppingCart className="w-7 h-7 sm:w-9 sm:h-9 text-[#8C2B32] stroke-[2]" />
+      <EcommerceIcon className="w-7 h-7 sm:w-9 sm:h-9 text-[#8C2B32]" />
     ),
     positionClass: "top-[36%] right-[-1%] sm:right-[2%]",
     floatDuration: 4.2,
@@ -89,7 +89,7 @@ const techCards: TechCard[] = [
   {
     id: "fullstack",
     name: "Full Stack",
-    icon: <Code2 className="w-7 h-7 sm:w-9 sm:h-9 text-[#8C2B32] stroke-[2]" />,
+    icon: <FullStackIcon className="w-7 h-7 sm:w-9 sm:h-9 text-[#8C2B32]" />,
     positionClass: "bottom-[4%] left-[10%] sm:left-[14%]",
     floatDuration: 4.6,
     floatDelay: 2.1,
@@ -100,7 +100,7 @@ const techCards: TechCard[] = [
   {
     id: "realestate",
     name: "Real Estate",
-    icon: <Home className="w-7 h-7 sm:w-9 sm:h-9 text-[#8C2B32] stroke-[2]" />,
+    icon: <RealEstateIcon className="w-7 h-7 sm:w-9 sm:h-9 text-[#8C2B32]" />,
     positionClass: "bottom-[5%] sm:bottom-[6%] right-[26%] sm:right-[29%]",
     floatDuration: 3.9,
     floatDelay: 1.5,

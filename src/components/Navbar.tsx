@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowRightIcon, CloseIcon, MenuIcon } from './BrandIcons';
 import gsap from 'gsap';
 
 export const Navbar: React.FC = () => {
@@ -165,7 +165,7 @@ export const Navbar: React.FC = () => {
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-[#8C2B32] hover:bg-[#731F25] active:scale-95 shadow-[0_4px_16px_rgba(140,43,50,0.25)] hover:shadow-[0_6px_20px_rgba(140,43,50,0.35)] transition-all duration-300 group"
             >
               <span>Start a Project</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
           </div>
 
@@ -176,7 +176,7 @@ export const Navbar: React.FC = () => {
               className="p-2 rounded-xl bg-white/80 border border-slate-200 text-[#0F172A] hover:text-[#8C2B32] transition-colors focus:outline-none"
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <CloseIcon className="w-6 h-6" /> : <MenuIcon className="w-6 h-6" />}
             </button>
           </div>
         </div>
@@ -197,7 +197,7 @@ export const Navbar: React.FC = () => {
               className="group flex items-center justify-between text-lg sm:text-2xl font-bold text-[#0F172A] hover:text-[#8C2B32] py-2 sm:py-2.5 border-b border-slate-200/60 transition-all duration-200"
             >
               <span className="group-hover:translate-x-2 transition-transform duration-200">{link.name}</span>
-              <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 text-[#8C2B32]" />
+              <ArrowRightIcon className="w-4 h-4 sm:w-5 sm:h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 text-[#8C2B32]" />
             </a>
           ))}
         </div>
@@ -209,7 +209,7 @@ export const Navbar: React.FC = () => {
             className="flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-[#8C2B32] shadow-lg shadow-[#8C2B32]/30 active:scale-98"
           >
             <span>Start a Project</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRightIcon className="w-4 h-4" />
           </a>
           <p className="text-[11px] sm:text-xs text-center text-slate-500">
             {import.meta.env.VITE_CONTACT_EMAIL || 'info@creetadevs.com'} • Kolkata, India

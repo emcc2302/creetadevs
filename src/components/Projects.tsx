@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRightIcon } from './BrandIcons';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ProjectCard } from './ProjectCard';
@@ -135,7 +135,7 @@ export const Projects: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs font-semibold text-[#0F172A] bg-[#FBFBFB] border border-slate-200 hover:border-[#8C2B32]/30 hover:text-[#8C2B32] transition-colors whitespace-nowrap shadow-2xs self-start sm:self-auto"
             >
               <span>View All Work</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRightIcon className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>

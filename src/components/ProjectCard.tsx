@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRightIcon } from './BrandIcons';
 
 interface ProjectCardProps {
   id: string;
@@ -112,7 +112,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#8C2B32] hover:bg-[#731F25] text-white text-xs font-bold shrink-0 shadow-[0_8px_20px_rgba(140,43,50,0.35)] transition-all duration-300 hover:translate-x-0.5 self-start sm:self-auto"
           >
             <span>Explore Project</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRightIcon className="w-3.5 h-3.5" />
           </a>
         </div>
       </div>
@@ -134,7 +134,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         </span>
 
         <div className="w-9 h-9 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white group-hover:bg-[#8C2B32] group-hover:border-[#8C2B32] transition-colors duration-300">
-          <ArrowRight className="w-4 h-4" />
+          <ArrowRightIcon className="w-4 h-4" />
         </div>
       </div>
     </article>

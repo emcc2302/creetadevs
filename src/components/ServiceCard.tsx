@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRightIcon } from './BrandIcons';
 
 export type ServiceCardVariant = 'dark' | 'blush' | 'light';
 
@@ -152,7 +152,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
           <div
             className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 ${actionButtonClasses}`}
           >
-            <ArrowRight className="w-4 h-4 transition-transform duration-300 motion-safe:group-hover:translate-x-0.5" />
+            <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 motion-safe:group-hover:translate-x-0.5" />
           </div>
         </div>
       </a>

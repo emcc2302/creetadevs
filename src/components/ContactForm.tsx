@@ -1,21 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { 
-  Send, 
-  CheckCircle2, 
-  AlertCircle, 
-  Loader2,
-  Box, 
-  FileCode2, 
-  Users2, 
-  Share2, 
-  Code2, 
-  ShoppingCart, 
-  Home, 
-  Cpu, 
-  Sparkles,
-  ChevronDown,
-  Check
-} from 'lucide-react';
+import {
+  AlertIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  SendIcon,
+  SpinnerIcon,
+} from './BrandIcons';
 
 interface FormData {
   name: string;
@@ -30,7 +20,6 @@ interface ProjectOption {
   value: string;
   label: string;
   description: string;
-  icon: React.ReactNode;
 }
 
 const projectOptions: ProjectOption[] = [
@@ -38,55 +27,46 @@ const projectOptions: ProjectOption[] = [
     value: 'Blockchain',
     label: 'Blockchain Development',
     description: 'Layer 1/2 protocols, tokens & distributed systems',
-    icon: <Box className="w-4 h-4" />,
   },
   {
     value: 'Solidity / Smart Contract',
     label: 'Solidity / Smart Contracts',
     description: 'Audited EVM contracts, security & gas optimization',
-    icon: <FileCode2 className="w-4 h-4" />,
   },
   {
     value: 'MLM',
     label: 'MLM / Referral Platforms',
     description: 'High-throughput tree structures & commission engines',
-    icon: <Users2 className="w-4 h-4" />,
   },
   {
     value: 'DApp',
     label: 'DApp Development',
     description: 'Web3 wallets, DEXs, DeFi & intuitive frontend UX',
-    icon: <Share2 className="w-4 h-4" />,
   },
   {
     value: 'Full Stack',
     label: 'Full Stack Development',
     description: 'Scalable web apps with React, Node.js & modern APIs',
-    icon: <Code2 className="w-4 h-4" />,
   },
   {
     value: 'E-commerce',
     label: 'E-commerce Solutions',
     description: 'Custom headless storefronts, checkout & inventory',
-    icon: <ShoppingCart className="w-4 h-4" />,
   },
   {
     value: 'Real Estate',
     label: 'Real Estate Platforms',
     description: 'Modern listing marketplaces, MLS & property portals',
-    icon: <Home className="w-4 h-4" />,
   },
   {
     value: 'Custom Software',
     label: 'Custom Software Solutions',
     description: 'Bespoke enterprise architecture & custom workflows',
-    icon: <Cpu className="w-4 h-4" />,
   },
   {
     value: 'Other',
     label: 'Other / Consultations',
     description: 'Specialized advisory, system audits & tech consulting',
-    icon: <Sparkles className="w-4 h-4" />,
   },
 ];
 
@@ -264,9 +244,9 @@ export const ContactForm: React.FC = () => {
           role="alert"
         >
           {statusMessage.type === 'success' ? (
-            <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600 shrink-0 mt-0.5" />
+            <CheckIcon className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600 shrink-0 mt-0.5" />
           ) : (
-            <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 text-rose-600 shrink-0 mt-0.5" />
+            <AlertIcon className="w-4 h-4 sm:w-5 sm:h-5 text-rose-600 shrink-0 mt-0.5" />
           )}
           <div className="flex-1">
             <p className="font-semibold">{statusMessage.type === 'success' ? 'Inquiry Sent' : 'Submission Notice'}</p>
@@ -410,10 +390,8 @@ export const ContactForm: React.FC = () => {
               }`}
             >
               {selectedOptionObj ? (
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-6 h-6 rounded-lg bg-[#FDF2F4] text-[#8C2B32] flex items-center justify-center shrink-0">
-                    {selectedOptionObj.icon}
-                  </div>
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="w-2 h-2 rounded-full bg-[#8C2B32] shrink-0" />
                   <span className="font-semibold text-[#0F172A] truncate">
                     {selectedOptionObj.label}
                   </span>
@@ -422,14 +400,14 @@ export const ContactForm: React.FC = () => {
                 <span className="text-slate-400">Select a service</span>
               )}
 
-              <ChevronDown
+              <ChevronDownIcon
                 className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-300 ${
                   dropdownOpen ? 'rotate-180 text-[#8C2B32]' : ''
                 }`}
               />
             </button>
 
-            {/* Dropdown Menu Popover with Icons */}
+            {/* Dropdown Menu Popover */}
             {dropdownOpen && (
               <div className="absolute top-full left-0 right-0 mt-2 z-50 bg-white rounded-2xl border-2 border-slate-200/90 shadow-[0_20px_40px_rgba(15,23,42,0.14)] p-1.5 max-h-72 overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-200">
                 <div className="space-y-1">
@@ -439,35 +417,24 @@ export const ContactForm: React.FC = () => {
                       <div
                         key={opt.value}
                         onClick={() => selectProjectOption(opt.value)}
-                        className={`flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all group ${
+                        className={`flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer transition-all group ${
                           isSelected
                             ? 'bg-[#FDF2F4] text-[#8C2B32]'
                             : 'hover:bg-slate-50 text-[#0F172A]'
                         }`}
                       >
-                        <div className="flex items-center gap-3">
-                          <div
-                            className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-all ${
-                              isSelected
-                                ? 'bg-[#8C2B32] text-white'
-                                : 'bg-[#FDF2F4] group-hover:bg-[#8C2B32] text-[#8C2B32] group-hover:text-white'
-                            }`}
-                          >
-                            {opt.icon}
-                          </div>
-                          <div className="flex flex-col text-left">
-                            <span className={`text-xs font-bold leading-tight ${isSelected ? 'text-[#8C2B32]' : 'group-hover:text-[#8C2B32]'}`}>
-                              {opt.label}
-                            </span>
-                            <span className="text-[10px] text-slate-500 font-normal leading-tight mt-0.5">
-                              {opt.description}
-                            </span>
-                          </div>
+                        <div className="flex flex-col text-left">
+                          <span className={`text-xs font-bold leading-tight ${isSelected ? 'text-[#8C2B32]' : 'group-hover:text-[#8C2B32]'}`}>
+                            {opt.label}
+                          </span>
+                          <span className="text-[10px] text-slate-500 font-normal leading-tight mt-0.5">
+                            {opt.description}
+                          </span>
                         </div>
 
                         {isSelected && (
                           <div className="w-5 h-5 rounded-full bg-[#8C2B32] text-white flex items-center justify-center shrink-0 shadow-xs ml-2">
-                            <Check className="w-3 h-3 stroke-[3]" />
+                            <CheckIcon className="w-3 h-3" />
                           </div>
                         )}
                       </div>
@@ -515,12 +482,12 @@ export const ContactForm: React.FC = () => {
         >
           {loading ? (
             <>
-              <Loader2 className="w-4 h-4 sm:w-5 sm:h-5 animate-spin" />
+              <SpinnerIcon className="w-4 h-4 sm:w-5 sm:h-5 animate-spin" />
               <span>Sending Inquiry...</span>
             </>
           ) : (
             <>
-              <Send className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <SendIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-1" />
               <span>Send Message</span>
             </>
           )}

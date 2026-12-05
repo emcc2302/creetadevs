@@ -1,24 +1,12 @@
 import React, { useState } from 'react';
 import {
-  ArrowRight,
-  CheckCircle2,
-  Box,
-  FileCode2,
-  Users2,
-  Share2,
-  Code2,
-  ShoppingCart,
-  Home,
-  Cpu,
-  Building2,
-  Briefcase,
-  Mail,
-  MapPin,
-  Sparkles,
-  ShieldCheck,
-  Workflow,
-  Clock
-} from 'lucide-react';
+  ArrowRightIcon,
+  CheckIcon,
+  DeliveryIcon,
+  MailIcon,
+  MapPinIcon,
+  ShieldIcon,
+} from './BrandIcons';
 
 export const Footer: React.FC = () => {
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -33,22 +21,22 @@ export const Footer: React.FC = () => {
   };
 
   const servicesLinks = [
-    { name: 'Blockchain', href: '#services', icon: <Box className="w-3.5 h-3.5" /> },
-    { name: 'Solidity', href: '#services', icon: <FileCode2 className="w-3.5 h-3.5" /> },
-    { name: 'MLM Platforms', href: '#services', icon: <Users2 className="w-3.5 h-3.5" /> },
-    { name: 'DApp Development', href: '#services', icon: <Share2 className="w-3.5 h-3.5" /> },
-    { name: 'Full Stack', href: '#services', icon: <Code2 className="w-3.5 h-3.5" /> },
-    { name: 'E-commerce', href: '#services', icon: <ShoppingCart className="w-3.5 h-3.5" /> },
-    { name: 'Real Estate', href: '#services', icon: <Home className="w-3.5 h-3.5" /> },
-    { name: 'Custom Software', href: '#services', icon: <Cpu className="w-3.5 h-3.5" /> },
+    { name: 'Blockchain', href: '#services' },
+    { name: 'Solidity', href: '#services' },
+    { name: 'MLM Platforms', href: '#services' },
+    { name: 'DApp Development', href: '#services' },
+    { name: 'Full Stack', href: '#services' },
+    { name: 'E-commerce', href: '#services' },
+    { name: 'Real Estate', href: '#services' },
+    { name: 'Custom Software', href: '#services' },
   ];
 
   const companyLinks = [
-    { name: 'About Us', href: '#about', icon: <Building2 className="w-3.5 h-3.5" /> },
-    { name: 'Why Creetadevs', href: '#why-us', icon: <Sparkles className="w-3.5 h-3.5" /> },
-    { name: 'Our Work', href: '#work', icon: <Briefcase className="w-3.5 h-3.5" /> },
-    { name: 'Development Process', href: '#process', icon: <Workflow className="w-3.5 h-3.5" /> },
-    { name: 'Contact & Quote', href: '#contact', icon: <Mail className="w-3.5 h-3.5" /> },
+    { name: 'About Us', href: '#about' },
+    { name: 'Why Creetadevs', href: '#why-us' },
+    { name: 'Our Work', href: '#work' },
+    { name: 'Development Process', href: '#process' },
+    { name: 'Contact & Quote', href: '#contact' },
   ];
 
   return (
@@ -82,18 +70,18 @@ export const Footer: React.FC = () => {
             {/* Quick Contact & Trust Badges */}
             <div className="flex flex-col gap-2 sm:gap-2.5 mb-5 sm:mb-6 w-full max-w-xs">
               <div className="flex items-center gap-2 sm:gap-2.5 text-[11px] sm:text-xs font-bold text-slate-800 bg-white px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl border border-slate-200 shadow-2xs">
-                <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8C2B32] shrink-0" />
+                <MapPinIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8C2B32] shrink-0" />
                 <span>Kolkata, India • Global Remote Delivery</span>
               </div>
               <a
                 href={`mailto:${import.meta.env.VITE_CONTACT_EMAIL || 'info@creetadevs.com'}`}
                 className="flex items-center gap-2 sm:gap-2.5 text-[11px] sm:text-xs font-bold text-slate-800 hover:text-[#8C2B32] bg-white px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl border border-slate-200 hover:border-[#8C2B32]/40 transition-colors shadow-2xs"
               >
-                <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8C2B32] shrink-0" />
+                <MailIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8C2B32] shrink-0" />
                 <span>{import.meta.env.VITE_CONTACT_EMAIL || 'info@creetadevs.com'}</span>
               </a>
               <div className="flex items-center gap-2 sm:gap-2.5 text-[11px] sm:text-xs font-semibold text-slate-700 bg-white px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl border border-slate-200 shadow-2xs">
-                <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8C2B32] shrink-0" />
+                <DeliveryIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8C2B32] shrink-0" />
                 <span>24-48h Project Estimation & SLA</span>
               </div>
             </div>
@@ -152,19 +140,16 @@ export const Footer: React.FC = () => {
                 <li key={item.name}>
                   <a
                     href={item.href}
-                    className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-800 font-semibold hover:text-[#8C2B32] transition-all group"
+                    className="inline-block text-xs sm:text-sm text-slate-800 font-semibold hover:text-[#8C2B32] hover:translate-x-0.5 transition-all"
                   >
-                    <span className="w-6 h-6 rounded-md bg-white border border-slate-200 group-hover:border-[#8C2B32]/40 group-hover:bg-[#8C2B32]/10 text-slate-600 group-hover:text-[#8C2B32] flex items-center justify-center shrink-0 transition-colors shadow-2xs">
-                      {item.icon}
-                    </span>
-                    <span className="group-hover:translate-x-0.5 transition-transform">{item.name}</span>
+                    {item.name}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Company Column with Micro Icon Chips */}
+          {/* Company Column */}
           <div className="lg:col-span-2">
             <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-slate-900 mb-4 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#8C2B32]" />
@@ -175,12 +160,9 @@ export const Footer: React.FC = () => {
                 <li key={item.name}>
                   <a
                     href={item.href}
-                    className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-800 font-semibold hover:text-[#8C2B32] transition-all group"
+                    className="inline-block text-xs sm:text-sm text-slate-800 font-semibold hover:text-[#8C2B32] hover:translate-x-0.5 transition-all"
                   >
-                    <span className="w-6 h-6 rounded-md bg-white border border-slate-200 group-hover:border-[#8C2B32]/40 group-hover:bg-[#8C2B32]/10 text-slate-600 group-hover:text-[#8C2B32] flex items-center justify-center shrink-0 transition-colors shadow-2xs">
-                      {item.icon}
-                    </span>
-                    <span className="group-hover:translate-x-0.5 transition-transform">{item.name}</span>
+                    {item.name}
                   </a>
                 </li>
               ))}
@@ -190,7 +172,7 @@ export const Footer: React.FC = () => {
           {/* Newsletter Column */}
           <div className="lg:col-span-3">
             <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-slate-900 mb-4 flex items-center gap-2">
-              <Sparkles className="w-3.5 h-3.5 text-[#8C2B32]" />
+              <span className="w-2 h-2 rounded-full bg-[#8C2B32]" />
               <span>Stay Updated</span>
             </h4>
             <p className="font-subheading text-xs sm:text-sm text-slate-800 font-medium mb-4 leading-relaxed">
@@ -199,13 +181,13 @@ export const Footer: React.FC = () => {
 
             {subscribed ? (
               <div className="flex items-center gap-2 text-xs font-bold text-emerald-800 bg-emerald-50 px-3.5 py-3 rounded-xl border border-emerald-300">
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
+                <CheckIcon className="w-4 h-4 shrink-0 text-emerald-600" />
                 <span>Thank you for subscribing!</span>
               </div>
             ) : (
               <form onSubmit={handleSubscribe} className="space-y-2.5">
                 <div className="relative flex items-center">
-                  <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 pointer-events-none" />
+                  <MailIcon className="w-4 h-4 text-slate-500 absolute left-3.5 pointer-events-none" />
                   <input
                     type="email"
                     required
@@ -219,11 +201,11 @@ export const Footer: React.FC = () => {
                     aria-label="Subscribe to newsletter"
                     className="absolute right-1.5 w-8 h-8 rounded-lg bg-[#8C2B32] hover:bg-[#731F25] text-white flex items-center justify-center transition-colors shadow-xs hover:scale-105"
                   >
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRightIcon className="w-4 h-4" />
                   </button>
                 </div>
                 <div className="flex items-center gap-1.5 text-[11px] text-slate-600 font-medium">
-                  <ShieldCheck className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                  <ShieldIcon className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                   <span>Zero spam. Unsubscribe at any time.</span>
                 </div>
               </form>

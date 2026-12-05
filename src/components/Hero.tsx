@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowRight, Play, X } from "lucide-react";
+import { ArrowRightIcon, CloseIcon, PlayIcon } from "./BrandIcons";
 import gsap from "gsap";
 import { HeroScene } from "./HeroScene";
 import { Pearl } from "./Pearl";
@@ -156,7 +156,7 @@ export const Hero: React.FC = () => {
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-7 sm:py-3.5 rounded-full text-xs sm:text-base font-semibold text-white bg-[#8C2B32] hover:bg-[#731F25] active:scale-95 shadow-[0_8px_24px_rgba(140,43,50,0.25)] hover:shadow-[0_12px_28px_rgba(140,43,50,0.35)] transition-all duration-300 group"
               >
                 <span>Start a Project</span>
-                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowRightIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
 
               <a href="https://www.instagram.com/creetadevs/" target="_blank">
@@ -165,7 +165,7 @@ export const Hero: React.FC = () => {
                   className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3.5 rounded-full text-xs sm:text-base font-semibold text-[#0F172A] bg-white hover:bg-slate-50 border border-slate-200/80 active:scale-95 shadow-xs transition-all duration-300 group"
                 >
                   <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#8C2B32]/10 flex items-center justify-center text-[#8C2B32] group-hover:bg-[#8C2B32] group-hover:text-white transition-colors duration-300">
-                    <Play className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-current ml-0.5" />
+                    <PlayIcon className="w-2.5 h-2.5 sm:w-3 sm:h-3 ml-0.5" />
                   </div>
                   <span>Watch Showreel</span>
                 </button>
@@ -201,7 +201,7 @@ export const Hero: React.FC = () => {
               onClick={() => setShowreelOpen(false)}
               className="absolute top-4 right-4 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
             >
-              <X className="w-5 h-5" />
+              <CloseIcon className="w-5 h-5" />
             </button>
             <h3 className="font-heading text-xl font-bold text-[#0F172A] mb-2">
               Creetadevs Engineering Showreel
@@ -214,7 +214,7 @@ export const Hero: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-tr from-[#8C2B32]/40 to-[#0F172A]/80 flex items-center justify-center">
                 <div className="text-center p-6 max-w-md">
                   <div className="w-16 h-16 rounded-full bg-[#8C2B32] text-white flex items-center justify-center mx-auto mb-4 shadow-lg animate-pulse">
-                    <Play className="w-8 h-8 fill-current ml-1" />
+                    <PlayIcon className="w-8 h-8 ml-1" />
                   </div>
                   <h4 className="font-heading text-lg font-bold">Showreel 2026</h4>
                   <p className="font-subheading text-xs text-slate-300 mt-2">
