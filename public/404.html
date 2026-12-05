@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Route Not Found | Creetadevs</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/ico" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-base: #fbfbfb;
+        --ink-primary: #0f172a;
+        --ink-muted: #475569;
+        --brand: #8c2b32;
+        --brand-dark: #6f1d23;
+        --brand-soft: #fdf2f4;
+        --rose-mid: #e8aab5;
+        --spring-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      @supports (animation-timing-function: linear(0, 1)) {
+        :root {
+          --spring-ease: linear(
+            0, 0.016 0.5%, 0.06 1%, 0.226 2%, 1.116 5.4%, 1.375 6.6%,
+            1.527 7.7%, 1.565 8.2%, 1.585 8.8%, 1.581 9.3%, 1.559 9.8%,
+            1.458 10.9%, 0.937 14.3%, 0.784 15.5%, 0.693 16.6%, 0.67 17.1%,
+            0.657 17.7%, 0.671 18.7%, 0.729 19.8%, 1.042 23.3%, 1.13 24.5%,
+            1.182 25.6%, 1.201 26.7%, 1.192 27.7%, 1.156 28.8%, 0.977 32.2%,
+            0.925 33.4%, 0.894 34.5%, 0.882 35.6%, 0.887 36.6%, 0.907 37.7%,
+            1.045 42.4%, 1.069 44.5%, 1.059 46.3%, 0.979 50.9%, 0.96 53.4%,
+            0.966 55.3%, 1.013 59.9%, 1.024 62.3%, 0.986 71.2%, 1.008 79.9%,
+            0.995 88.9%, 1
+          );
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        min-height: 100svh;
+        font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: var(--bg-base);
+        color: var(--ink-primary);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Subtle architectural grid & ambient blush glows */
+      .stage-bg {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .grid-overlay {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
+      }
+
+      .glow {
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(72px);
+      }
+
+      .glow-1 {
+        top: -120px;
+        right: 8%;
+        width: 460px;
+        height: 460px;
+        background: rgba(232, 170, 181, 0.34);
+      }
+
+      .glow-2 {
+        bottom: 6%;
+        left: -80px;
+        width: 420px;
+        height: 360px;
+        background: rgba(140, 43, 50, 0.1);
+      }
+
+      /* Bottom silk wave layers matching Creetadevs Hero */
+      .waves-wrap {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 34vh;
+        min-height: 210px;
+        max-height: 360px;
+      }
+
+      .waves-svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* Floating 3D Pearls */
+      .pearl {
+        position: absolute;
+        will-change: transform;
+        transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .pearl-inner {
+        width: 100%;
+        height: 100%;
+      }
+
+      .pearl-1 {
+        top: 13%;
+        left: 7%;
+        width: 66px;
+        height: 66px;
+      }
+
+      .pearl-2 {
+        top: 18%;
+        right: 9%;
+        width: 52px;
+        height: 52px;
+      }
+
+      .pearl-3 {
+        bottom: 22%;
+        left: 14%;
+        width: 40px;
+        height: 40px;
+        filter: blur(1.5px);
+        opacity: 0.82;
+      }
+
+      .pearl-4 {
+        bottom: 24%;
+        right: 13%;
+        width: 74px;
+        height: 74px;
+      }
+
+      /* Top Navigation Bar */
+      .topbar {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 20px 24px 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+        transition: transform 0.35s var(--spring-ease);
+      }
+
+      .brand-link:hover {
+        transform: scale(1.03);
+      }
+
+      .brand-logo {
+        height: 40px;
+        width: auto;
+        object-fit: contain;
+      }
+
+      .motion-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(226, 232, 240, 0.9);
+        color: var(--ink-muted);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .motion-toggle:hover {
+        border-color: rgba(140, 43, 50, 0.35);
+        color: var(--brand);
+        background: #ffffff;
+      }
+
+      .motion-toggle:focus-visible,
+      .btn-primary:focus-visible,
+      .btn-secondary:focus-visible,
+      .chip:focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+      }
+
+      /* Main Stage */
+      .main {
+        position: relative;
+        z-index: 10;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 20px 44px;
+      }
+
+      .glass-card {
+        width: 100%;
+        max-width: 780px;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        border-radius: 32px;
+        padding: clamp(28px, 5vw, 52px) clamp(20px, 5vw, 48px);
+        box-shadow:
+          0 24px 64px rgba(15, 23, 42, 0.07),
+          0 2px 10px rgba(140, 43, 50, 0.05),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        text-align: center;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--brand-soft);
+        border: 1px solid rgba(140, 43, 50, 0.16);
+        color: var(--brand);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--brand);
+        box-shadow: 0 0 0 4px rgba(140, 43, 50, 0.16);
+      }
+
+      /* Kinetic 4-0-4 Sculpture */
+      .hero-404 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(10px, 3vw, 24px);
+        margin: 4px 0 18px;
+        perspective: 900px;
+      }
+
+      .digit {
+        font-size: clamp(78px, 16vw, 138px);
+        font-weight: 800;
+        line-height: 0.9;
+        letter-spacing: -0.05em;
+        background: linear-gradient(160deg, #0f172a 15%, #334155 58%, #8c2b32 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        user-select: none;
+        filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.08));
+      }
+
+      .orb-portal {
+        position: relative;
+        width: clamp(86px, 16vw, 136px);
+        height: clamp(86px, 16vw, 136px);
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 32% 28%, #ffffff 0%, #fdf2f4 55%, #f5ccd5 100%);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        box-shadow:
+          0 18px 40px rgba(140, 43, 50, 0.18),
+          inset 0 -8px 20px rgba(140, 43, 50, 0.12),
+          inset 0 6px 14px rgba(255, 255, 255, 0.95);
+        transition: transform 0.25s ease-out;
+        will-change: transform;
+      }
+
+      .orb-ring {
+        position: absolute;
+        inset: -9px;
+        border-radius: 999px;
+        border: 1.5px dashed rgba(140, 43, 50, 0.32);
+        pointer-events: none;
+      }
+
+      .orb-ring::after {
+        content: '';
+        position: absolute;
+        top: -4px;
+        left: 50%;
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--brand);
+        transform: translateX(-50%);
+        box-shadow: 0 0 10px rgba(140, 43, 50, 0.6);
+      }
+
+      .orb-logo {
+        width: 66%;
+        height: 66%;
+        object-fit: contain;
+        border-radius: 999px;
+        filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.15));
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(24px, 4vw, 36px);
+        font-weight: 800;
+        line-height: 1.18;
+        letter-spacing: -0.025em;
+        color: var(--ink-primary);
+      }
+
+      h1 span {
+        color: var(--brand);
+      }
+
+      .subtitle {
+        margin: 0 auto 22px;
+        max-width: 520px;
+        font-size: clamp(14px, 1.8vw, 16px);
+        line-height: 1.65;
+        color: var(--ink-muted);
+      }
+
+      /* Diagnostic terminal strip */
+      .route-bar {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        max-width: 100%;
+        padding: 9px 16px;
+        margin-bottom: 26px;
+        border-radius: 12px;
+        background: #0f172a;
+        color: #e2e8f0;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+        overflow: hidden;
+      }
+
+      .route-method {
+        color: #fda4af;
+        font-weight: 600;
+        flex-shrink: 0;
+      }
+
+      .route-path {
+        color: #ffffff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 320px;
+      }
+
+      .route-code {
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: rgba(140, 43, 50, 0.35);
+        color: #fecdd3;
+        font-weight: 600;
+        flex-shrink: 0;
+      }
+
+      /* Primary & Secondary CTAs */
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        margin-bottom: 26px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 26px;
+        border-radius: 14px;
+        background: var(--brand);
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 10px 24px rgba(140, 43, 50, 0.28);
+        transition:
+          background-color 0.2s ease,
+          box-shadow 0.2s ease,
+          transform 0.55s var(--spring-ease);
+      }
+
+      .btn-primary:hover {
+        background: var(--brand-dark);
+        box-shadow: 0 14px 30px rgba(140, 43, 50, 0.36);
+        transform: translateY(-2px);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 24px;
+        border-radius: 14px;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        color: var(--ink-primary);
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition:
+          border-color 0.2s ease,
+          color 0.2s ease,
+          transform 0.55s var(--spring-ease);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--brand);
+        color: var(--brand);
+        transform: translateY(-2px);
+      }
+
+      /* Quick-jump navigation chips */
+      .quick-links {
+        padding-top: 20px;
+        border-top: 1px solid rgba(226, 232, 240, 0.85);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .quick-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #64748b;
+        margin-right: 4px;
+      }
+
+      .chip {
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(248, 250, 252, 0.95);
+        border: 1px solid #e2e8f0;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          color 0.2s ease,
+          transform 0.45s var(--spring-ease);
+      }
+
+      .chip:hover {
+        background: var(--brand-soft);
+        border-color: rgba(140, 43, 50, 0.3);
+        color: var(--brand);
+        transform: translateY(-2px);
+      }
+
+      .footer-note {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        padding: 0 16px 18px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #64748b;
+      }
+
+      /* Motion opt-in (Compositor-only transforms & opacity) */
+      @keyframes pearlFloat {
+        0% {
+          transform: translate3d(0, 0, 0);
+        }
+        100% {
+          transform: translate3d(0, -14px, 0);
+        }
+      }
+
+      @keyframes orbHover {
+        0% {
+          transform: translate3d(0, 0, 0) rotate(-2deg);
+        }
+        100% {
+          transform: translate3d(0, -8px, 0) rotate(2deg);
+        }
+      }
+
+      @keyframes ringOrbit {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes dotPulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.55;
+          transform: scale(0.85);
+        }
+      }
+
+      @keyframes cardEnter {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 18px, 0) scale(0.985);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .glass-card {
+          animation: cardEnter 0.7s var(--spring-ease) both;
+        }
+
+        body:not(.motion-paused) .pearl-1 .pearl-inner {
+          animation: pearlFloat 4.2s ease-in-out infinite alternate;
+        }
+
+        body:not(.motion-paused) .pearl-2 .pearl-inner {
+          animation: pearlFloat 5.1s ease-in-out 0.6s infinite alternate;
+        }
+
+        body:not(.motion-paused) .pearl-3 .pearl-inner {
+          animation: pearlFloat 3.8s ease-in-out 1.1s infinite alternate;
+        }
+
+        body:not(.motion-paused) .pearl-4 .pearl-inner {
+          animation: pearlFloat 4.8s ease-in-out 0.3s infinite alternate;
+        }
+
+        body:not(.motion-paused) .orb-logo {
+          animation: orbHover 3.4s ease-in-out infinite alternate;
+        }
+
+        body:not(.motion-paused) .orb-ring {
+          animation: ringOrbit 18s linear infinite;
+        }
+
+        body:not(.motion-paused) .status-dot {
+          animation: dotPulse 2.2s ease-in-out infinite;
+        }
+      }
+
+      body.motion-paused * {
+        animation-play-state: paused !important;
+      }
+
+      @media (max-width: 640px) {
+        .pearl-1 {
+          width: 44px;
+          height: 44px;
+          top: 9%;
+          left: 4%;
+        }
+
+        .pearl-2 {
+          width: 38px;
+          height: 38px;
+          top: 11%;
+          right: 5%;
+        }
+
+        .pearl-3,
+        .pearl-4 {
+          display: none;
+        }
+
+        .route-path {
+          max-width: 170px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Background Silk Waves & Floating Glossy Pearls -->
+    <div class="stage-bg" aria-hidden="true">
+      <div class="grid-overlay"></div>
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+
+      <!-- Floating Pearls -->
+      <div class="pearl pearl-1" data-depth="18">
+        <div class="pearl-inner">
+          <svg viewBox="0 0 100 100" width="100%" height="100%">
+            <defs>
+              <radialGradient id="p1" cx="35%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="35%" stop-color="#FCE7EC" />
+                <stop offset="75%" stop-color="#F5CCD5" />
+                <stop offset="100%" stop-color="#CF8796" />
+              </radialGradient>
+            </defs>
+            <circle cx="50" cy="50" r="46" fill="url(#p1)" />
+            <ellipse cx="34" cy="30" rx="12" ry="7" transform="rotate(-28 34 30)" fill="#FFFFFF" opacity="0.85" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="pearl pearl-2" data-depth="-14">
+        <div class="pearl-inner">
+          <svg viewBox="0 0 100 100" width="100%" height="100%">
+            <defs>
+              <radialGradient id="p2" cx="35%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="40%" stop-color="#FCE7EC" />
+                <stop offset="80%" stop-color="#E5A6B4" />
+                <stop offset="100%" stop-color="#CF8796" />
+              </radialGradient>
+            </defs>
+            <circle cx="50" cy="50" r="46" fill="url(#p2)" />
+            <ellipse cx="34" cy="30" rx="11" ry="6" transform="rotate(-25 34 30)" fill="#FFFFFF" opacity="0.85" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="pearl pearl-3" data-depth="12">
+        <div class="pearl-inner">
+          <svg viewBox="0 0 100 100" width="100%" height="100%">
+            <circle cx="50" cy="50" r="46" fill="url(#p1)" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="pearl pearl-4" data-depth="-20">
+        <div class="pearl-inner">
+          <svg viewBox="0 0 100 100" width="100%" height="100%">
+            <circle cx="50" cy="50" r="46" fill="url(#p2)" />
+            <ellipse cx="35" cy="31" rx="13" ry="7" transform="rotate(-28 35 31)" fill="#FFFFFF" opacity="0.88" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Layered Silk Waves -->
+      <div class="waves-wrap">
+        <svg class="waves-svg" viewBox="0 0 1440 340" fill="none" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="wave1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85" />
+              <stop offset="45%" stop-color="#FFF1F3" stop-opacity="0.75" />
+              <stop offset="100%" stop-color="#F8C6D1" stop-opacity="0.52" />
+            </linearGradient>
+            <linearGradient id="wave2" x1="0%" y1="0%" x2="100%" y2="80%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+              <stop offset="50%" stop-color="#FCEDF0" stop-opacity="0.86" />
+              <stop offset="100%" stop-color="#F5BFCC" stop-opacity="0.58" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,90 C320,24 640,185 980,95 C1200,38 1350,120 1440,88 L1440,340 L0,340 Z"
+            fill="url(#wave1)"
+          />
+          <path
+            d="M0,165 C300,105 600,235 940,150 C1160,92 1320,175 1440,140 L1440,340 L0,340 Z"
+            fill="url(#wave2)"
+          />
+          <path
+            d="M0,165 C300,105 600,235 940,150 C1160,92 1320,175 1440,140"
+            stroke="rgba(255,255,255,0.95)"
+            stroke-width="2.5"
+            fill="none"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <a href="/" class="brand-link" aria-label="Creetadevs Home">
+        <img src="/logo.png" alt="Creetadevs" class="brand-logo" />
+      </a>
+    </header>
+
+    <!-- Centerpiece Card -->
+    <main class="main">
+      <section class="glass-card" aria-labelledby="error-heading">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Route Not Found · HTTP 404</span>
+        </div>
+
+        <div class="hero-404" aria-hidden="true">
+          <span class="digit">4</span>
+          <div class="orb-portal" id="orbPortal">
+            <div class="orb-ring"></div>
+            <img src="/3d-logo.png" alt="" class="orb-logo" />
+          </div>
+          <span class="digit">4</span>
+        </div>
+
+        <h1 id="error-heading">Lost in the <span>Architecture?</span></h1>
+        <p class="subtitle">
+          This endpoint doesn’t exist in our production build or may have moved. Jump back to a live section below.
+        </p>
+
+        <div class="actions">
+          <a href="/" class="btn-primary">
+            <span>←</span>
+            <span>Back to Homepage</span>
+          </a>
+          <a href="/#contact" class="btn-secondary">
+            <span>Start a Project</span>
+          </a>
+        </div>
+
+        <nav class="quick-links" aria-label="Quick sections">
+          <span class="quick-label">Explore:</span>
+          <a href="/#services" class="chip">Services</a>
+          <a href="/#work" class="chip">Our Work</a>
+          <a href="/#about" class="chip">About</a>
+          <a href="/#process" class="chip">Process</a>
+          <a href="https://wa.me/918328796973" target="_blank" rel="noreferrer" class="chip">WhatsApp</a>
+        </nav>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      Creetadevs · Software Development &amp; Technology Services
+    </footer>
+
+    <script>
+      (function () {
+        var pathEl = document.getElementById('requestedPath');
+        if (pathEl && window.location && window.location.pathname) {
+          pathEl.textContent = window.location.pathname;
+        }
+
+        var motionToggle = document.getElementById('motionToggle');
+        var motionIcon = document.getElementById('motionIcon');
+        var motionLabel = document.getElementById('motionLabel');
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var paused = prefersReduced;
+
+        function syncMotionUI() {
+          document.body.classList.toggle('motion-paused', paused);
+          if (motionIcon) motionIcon.textContent = paused ? '▶' : '❚❚';
+          if (motionLabel) motionLabel.textContent = paused ? 'Play motion' : 'Pause motion';
+        }
+
+        syncMotionUI();
+
+        if (motionToggle) {
+          motionToggle.addEventListener('click', function () {
+            paused = !paused;
+            syncMotionUI();
+          });
+        }
+
+        var pearls = document.querySelectorAll('.pearl');
+        var orb = document.getElementById('orbPortal');
+        var rafPending = false;
+        var targetX = 0;
+        var targetY = 0;
+
+        function updateParallax() {
+          rafPending = false;
+          if (paused) return;
+
+          for (var i = 0; i < pearls.length; i++) {
+            var depth = parseFloat(pearls[i].getAttribute('data-depth') || '12');
+            pearls[i].style.transform =
+              'translate3d(' + (targetX * depth).toFixed(1) + 'px, ' + (targetY * depth).toFixed(1) + 'px, 0)';
+          }
+
+          if (orb) {
+            orb.style.transform =
+              'rotateX(' + (-targetY * 12).toFixed(1) + 'deg) rotateY(' + (targetX * 12).toFixed(1) + 'deg)';
+          }
+        }
+
+        window.addEventListener(
+          'pointermove',
+          function (e) {
+            if (paused || e.pointerType !== 'mouse') return;
+            targetX = e.clientX / window.innerWidth - 0.5;
+            targetY = e.clientY / window.innerHeight - 0.5;
+            if (!rafPending) {
+              rafPending = true;
+              window.requestAnimationFrame(updateParallax);
+            }
+          },
+          { passive: true }
+        );
+      })();
+    </script>
+  </body>
+</html>
